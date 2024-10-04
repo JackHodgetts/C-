@@ -3,62 +3,45 @@
 #include <SDL.h>
 
 
-const int screenWidth = 800;
-const int screenHeight = 600;
-
-int main()
+int main(int argc, char* argv[])
 {
-	SDL_Window* window = nullptr;
-	SDL_Surface* screenSurface = nullptr;
-
-	if (SDL_Init(SDL_INIT_VIDEO) < 0) 
-	{
-		std::cout << "could not initialize SDL2!" << std::endl;
-		std::cout << SDL_GetError() << std::endl;
-		return 1;
+	if (SDL_Init(SDL_INIT_EVERYTHING) != 0) {
+		std::cout << "Error: " << SDL_GetError();
 	}
 
-	window = SDL_CreateWindow
+	SDL_Window* window = SDL_CreateWindow("title", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 640, 480, 0);
+	SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
 	
-	(
-		"hello_sdl2",
-		SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED,
-		screenWidth, screenHeight,
-		SDL_WINDOW_SHOWN
-	);
-	
-	if (window == NULL) 
-	{
-		std::cout << "could not initialise window!" << std::endl;
-		std::cout << SDL_GetError() << std::endl;
-		return 1;
-	}
-	
-	screenSurface = SDL_GetWindowSurface(window);
-	SDL_FillRect(screenSurface, NULL, SDL_MapRGB(screenSurface->format, 144, 238, 144));
-	SDL_UpdateWindowSurface(window);
+	SDL_SetRenderDrawColor(renderer, 3, 107, 24, 255);
+	SDL_RenderClear(renderer);
 
+	SDL_RenderPresent(renderer);
+	
 	bool quitting = false;
+
 	while (!quitting) 
 	{
-		SDL_Event e;
-		while (SDL_PollEvent(&e)) 
+		SDL_Event event;
+		while (SDL_PollEvent(&event)) 
 		{
-			if (e.type == SDL_QUIT) 
+			if (event.type == SDL_QUIT) 
 			{
 				quitting = true;
+				
 			}
 		}
 
-		if (e.type == SDL_KEYDOWN) {
-			switch (e.key.keysym.scancode) {
+		/*if (event.type == SDL_KEYDOWN) {
+			switch (event.key.keysym.scancode) {
 			case SDL_SCANCODE_Q:
 				break;
 			}
-		}
+		}*/
 	}
 
 	SDL_DestroyWindow(window);
+	SDL_DestroyRenderer(renderer);
+
 	SDL_Quit();
 	return 0;
 }
@@ -73,6 +56,10 @@ int main()
 	}
 
 	SDL_Window* window = SDL_CreateWindow("My First SDL2", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_SHOWN);
+	SDL_SetRenderDrawColor(renderer, 3, 107, 24, 255);
+		SDL_RenderClear(renderer);
+
+		SDL_RenderPresent(renderer);
 
 	if (window == nullptr) {
 		std::cout << "Something went wrong creating window! " << SDL_GetError() << "\n";
