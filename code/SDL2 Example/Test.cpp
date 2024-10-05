@@ -28,15 +28,21 @@ int main(int argc, char* argv[])
 	int y = 600 / 2;
 	SDL_Rect desrect = { 800 / 2, 600 / 2, playerImg->w, playerImg->h };
 
+
 	while (true) 
 	{
 		SDL_Event evt;
 
 		if (SDL_PollEvent(&evt)) 
 		{
+			if (evt.type == SDL_QUIT)
+			{
+				break;
+			}
+
 			if (evt.type == SDL_KEYDOWN) 
 			{
-
+				
 				if (evt.key.keysym.scancode == SDL_SCANCODE_RIGHT)
 				{
 					x = x + 5;
@@ -85,8 +91,6 @@ int main(int argc, char* argv[])
 
 	SDL_DestroyWindow(window);
 	SDL_DestroyRenderer(renderer);
-
-	SDL_Quit();
 	return 0;
 }
 
