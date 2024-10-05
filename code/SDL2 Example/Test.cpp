@@ -7,24 +7,65 @@ int main(int argc, char* argv[])
 {
 	if (SDL_Init(SDL_INIT_EVERYTHING) != 0) {
 		std::cout << "Error: " << SDL_GetError();
+
+		return -1;
 	}
 
-	SDL_Window* window = SDL_CreateWindow("title", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 640, 480, 0);
+	SDL_Window* window = SDL_CreateWindow("title", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, 0);
 	SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
 	
-	SDL_SetRenderDrawColor(renderer, 3, 107, 24, 255);
+	SDL_SetRenderDrawColor(renderer, 68, 230, 60, 255);
 	SDL_RenderClear(renderer);
 
 	SDL_RenderPresent(renderer);
+
+	SDL_Surface* playerImg = SDL_LoadBMP("./player.bmp");
+	SDL_Texture* playerTex = SDL_CreateTextureFromSurface(renderer, playerImg);
+
+	SDL_Rect srcrect = { 0, 0, playerImg->w, playerImg->h };
+
+	int x = 800 / 2;
+	int y = 600 / 2;
+	SDL_Rect desrect = { 800 / 2, 600 / 2, playerImg->w, playerImg->h };
+
+	while (true) 
+	{
+		SDL_Event evt;
+
+		if (SDL_PollEvent(&evt)) 
+		{
+			if (evt.type == SDL_KEYDOWN) 
+			{
+
+				if (evt.key.keysym.scancode == SDL_SCANCODE_RIGHT)
+				{
+					x = x + 5;
+				}
+
+				if (evt.key.keysym.scancode == SDL_SCANCODE_LEFT)
+				{
+					x = x - 5;
+				}
+			}
+		}
+
+		desrect = { x, y, playerImg->w, playerImg->h };
+
+		SDL_RenderCopy(renderer, playerTex, &srcrect, &desrect);
+
+		SDL_RenderPresent(renderer);
+
+		SDL_Delay(17);
+	}
 	
 	bool quitting = false;
 
 	while (!quitting) 
 	{
-		SDL_Event event;
-		while (SDL_PollEvent(&event)) 
+		SDL_Event evt;
+		while (SDL_PollEvent(&evt)) 
 		{
-			if (event.type == SDL_QUIT) 
+			if (evt.type == SDL_QUIT) 
 			{
 				quitting = true;
 				
@@ -38,6 +79,9 @@ int main(int argc, char* argv[])
 			}
 		}*/
 	}
+
+	SDL_FreeSurface(playerImg);
+	SDL_DestroyTexture(playerTex);
 
 	SDL_DestroyWindow(window);
 	SDL_DestroyRenderer(renderer);
@@ -56,6 +100,7 @@ int main(int argc, char* argv[])
 	}
 
 	SDL_Window* window = SDL_CreateWindow("My First SDL2", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 800, 600, SDL_WINDOW_SHOWN);
+	SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
 	SDL_SetRenderDrawColor(renderer, 3, 107, 24, 255);
 		SDL_RenderClear(renderer);
 
@@ -66,8 +111,6 @@ int main(int argc, char* argv[])
 
 		return -2;
 	}
-
-	SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
 
 	if (!renderer) {
 		std::cout << "Error creating renderer:" << SDL_GetError() << std::endl;
