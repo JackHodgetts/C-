@@ -52,38 +52,29 @@ int main(int argc, char* argv[])
 				{
 					x = x - 5;
 				}
+
+				if (evt.key.keysym.scancode == SDL_SCANCODE_DOWN)
+				{
+					y = y + 5;
+				}
+
+				if (evt.key.keysym.scancode == SDL_SCANCODE_UP)
+				{
+					y = y - 5;
+				}
 			}
 		}
 
 		desrect = { x, y, playerImg->w, playerImg->h };
+
+		SDL_SetRenderDrawColor(renderer, 68, 230, 60, 255);
+		SDL_RenderClear(renderer);
 
 		SDL_RenderCopy(renderer, playerTex, &srcrect, &desrect);
 
 		SDL_RenderPresent(renderer);
 
 		SDL_Delay(17);
-	}
-	
-	bool quitting = false;
-
-	while (!quitting) 
-	{
-		SDL_Event evt;
-		while (SDL_PollEvent(&evt)) 
-		{
-			if (evt.type == SDL_QUIT) 
-			{
-				quitting = true;
-				
-			}
-		}
-
-		/*if (event.type == SDL_KEYDOWN) {
-			switch (event.key.keysym.scancode) {
-			case SDL_SCANCODE_Q:
-				break;
-			}
-		}*/
 	}
 
 	SDL_FreeSurface(playerImg);
