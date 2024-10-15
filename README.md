@@ -1,15 +1,14 @@
 <!-- ABOUT THE PROJECT -->
-#  Awesome 2D Shooter Game
+#  Tank Blitz
 
 <!-- A screenshot of your game would be nice here... -->
 
 This is a short and succint description of this project. 
-Jump'n'run vaporwave zombie-shooting game. Run to the exit before the water gets too high, defend yourself against brain-hungry zombies :running_man:
+Player plats as a blue tank and moves around the level shooting destroying the enemy tanks.
 
 Features:
-* Collect and switch between weapons :bomb:
-* Load game maps from the main menu :desert_island:
-* Collect as many coins as you can :moneybag:
+
+* Moving linear 
 
 ## Dependencies
 * SDL library
@@ -24,10 +23,18 @@ Instructions to build on Windows platforms:
 
 ## TODO
 
-* A* pathfinding for zombie;
+* Rotation
+* Tile mapping
+* Collision
+* Shooting
+* Breaking Blocks
+* Health
+* Ammo
+* Power-ups (Speed boost, Maybe stronger bullets)
+* A* pathfinding for tanks;
 * Weapon sound effects;
-* low-health camera effect.
+* More TBA
 
 ## Contact
 
-Your Name - email@example.com
+Your Name - Jack.Hodgetts.mail.bcu.ac.uk
