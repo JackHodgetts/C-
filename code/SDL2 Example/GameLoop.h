@@ -18,7 +18,14 @@ public:
 
 	void render();
 
+	void handleInput(SDL_Scancode& keyScanCode);
+
 	void clean();
+
+	SDL_Renderer* getRenderer() 
+	{
+		return renderer;
+	}
 
 private:
 

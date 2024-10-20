@@ -48,6 +48,21 @@ void GameLoop::render()
 	SDL_RenderPresent(renderer);
 }
 
+void GameLoop::handleInput(SDL_Scancode& keyScanCode) 
+{
+	switch (keyScanCode) {
+	case SDL_SCANCODE_UP:
+		player->moveRight();
+		break;
+	}
+
+	switch (keyScanCode) {
+	case SDL_SCANCODE_DOWN:
+		player->moveLeft();
+		break;
+	}
+}
+
 bool GameLoop::keepAlive()
 {
 	SDL_Event evt;
@@ -61,15 +76,7 @@ bool GameLoop::keepAlive()
 
 		if (evt.type == SDL_KEYDOWN)
 		{
-			switch (evt.key.keysym.scancode)
-			{
-
-			case SDL_SCANCODE_F:
-				break;
-
-			default:
-				break;
-			}
+			handleInput(evt.key.keysym.scancode);
 		}
 
 	}
@@ -82,12 +89,6 @@ void GameLoop::update()
 
 }
 
-/*void GameLoop::render()
-{
-	SDL_RenderClear(renderer);
-	player->render();
-	SDL_RenderPresent(renderer);
-}*/
 
 void GameLoop::clean()
 {
