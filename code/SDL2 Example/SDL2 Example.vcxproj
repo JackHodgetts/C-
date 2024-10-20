@@ -71,8 +71,8 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(ProjectDir)externals\SDL2\include;C:\Users\S23153521\source\repos\SDL2 Example\SDL2 Example\SDL2\include;$(ProjectDir)externals\SDL2_image\include;C:\Users\S23153521\source\repos\SDL2 Example\SDL2 Example\SDL2_image\include;$(IncludePath)</IncludePath>
-    <LibraryPath>$(ProjectDir)externals\SDL2\lib\x64;$(ProjectDir)SDL2\lib\x64;$(ProjectDir)externals\SDL2_image\lib\x64;$(ProjectDir)SDL2_image\lib\x64;$(LibraryPath)</LibraryPath>
+    <IncludePath>$(ProjectDir)externals\SDL2\include;C:\Users\S23153521\source\repos\SDL2 Example\SDL2 Example\SDL2\include;$(ProjectDir)externals\SDL2_image\include;C:\Users\S23153521\source\repos\SDL2 Example\SDL2 Example\SDL2_image\include;$(ProjectDir)externals\SDL2_ttf\include;C:\Users\S23153521\source\repos\SDL2 Example\SDL2 Example\SDL2_ttf\include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(ProjectDir)externals\SDL2\lib\x64;$(ProjectDir)SDL2\lib\x64;$(ProjectDir)externals\SDL2_image\lib\x64;$(ProjectDir)SDL2_image\lib\x64;$(ProjectDir)externals\SDL2_ttf\lib\x64;$(ProjectDir)SDL2_ttf\lib\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <IncludePath>$(ProjectDir)externals\SDL2\include;C:\Users\S23153521\source\repos\SDL2 Example\SDL2 Example\SDL2\include;$(IncludePath)</IncludePath>
@@ -116,7 +116,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalDependencies>SDL2.lib;SDL2_image.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>SDL2.lib;SDL2_image.lib;SDL2_ttf.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -137,11 +137,13 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="FontRenderer.cpp" />
     <ClCompile Include="GameLoop.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="Player.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="FontRenderer.h" />
     <ClInclude Include="GameLoop.h" />
     <ClInclude Include="Player.h" />
   </ItemGroup>
