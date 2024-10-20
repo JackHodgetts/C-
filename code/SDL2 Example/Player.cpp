@@ -8,14 +8,6 @@ Player::Player(SDL_Renderer* sdlRenderer)
 
 }
 
-/*Player::Player(SDL_Renderer* sdlRenderer, int _windowWidth, int _windowHeight)
-{
-	renderer = sdlRenderer;
-
-	windowWidth = _windowWidth;
-	windoeHeight = _windowHeight;
-}*/	
-
 void Player::init() 
 {
 	SDL_Surface* image = IMG_Load("./assets/player.bmp");

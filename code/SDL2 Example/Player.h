@@ -11,7 +11,6 @@ public:
 	
 	Player(SDL_Renderer* sdlRenderer);
 
-	//Player(SDL_Renderer* sdlRenderer, int _windowWidth, int _windowHeight);
 
 	void init();
 	void render();
@@ -37,6 +36,7 @@ private:
 	int windowWidth = 0;
 	int windowHeight = 0;
 
+	SDL_Rect portion;
 	SDL_Renderer* renderer;
 	SDL_Texture* texture;
 };
