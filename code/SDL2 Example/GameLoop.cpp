@@ -20,8 +20,12 @@ int GameLoop::init()
 	}
 
 	renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
+	SDL_SetRenderDrawColor(renderer, 68, 230, 60, 255);
+	SDL_RenderClear(renderer);
 
-	if (renderer = nullptr) 
+	SDL_RenderPresent(renderer);
+
+	if (renderer == nullptr) 
 	{
 		std::cout << "Error creating renderer:" << SDL_GetError() << std::endl;
 		std::cout << SDL_GetError() << "\n";
@@ -30,13 +34,18 @@ int GameLoop::init()
 		
 	}
 
+	player = new Player(renderer);
+
+	player->init();
+
 	return 0;
 }
 
-void GameLoop::clean() 
+void GameLoop::render()
 {
-	SDL_DestroyWindow(window);
-	SDL_Quit();
+	SDL_RenderClear(renderer);
+	player->render();
+	SDL_RenderPresent(renderer);
 }
 
 bool GameLoop::keepAlive()
@@ -73,7 +82,19 @@ void GameLoop::update()
 
 }
 
-void GameLoop::render() 
+/*void GameLoop::render()
 {
+	SDL_RenderClear(renderer);
+	player->render();
+	SDL_RenderPresent(renderer);
+}*/
 
+void GameLoop::clean()
+{
+	player->clean();
+
+	delete player;
+
+	SDL_DestroyWindow(window);
+	SDL_Quit();
 }
