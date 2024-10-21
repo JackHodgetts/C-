@@ -38,6 +38,9 @@ int GameLoop::init()
 
 	player->init();
 
+	fontRenderer = std::unique_ptr<FontRenderer>(new FontRenderer(renderer));
+	fontRenderer->init();
+
 	return 0;
 }
 
@@ -45,6 +48,7 @@ void GameLoop::render()
 {
 	SDL_RenderClear(renderer);
 	player->render();
+	//fontRenderer->render("Hello");
 	SDL_RenderPresent(renderer);
 }
 
@@ -111,6 +115,7 @@ void GameLoop::update()
 void GameLoop::clean()
 {
 	player->clean();
+	fontRenderer->clean();
 
 	delete player;
 

@@ -42,6 +42,7 @@ void Player::render()
 	portion.w = (int)playerWidth;
 	portion.h = (int)playerWidth;
 
+
 	SDL_Point center = { portion.w / 2, portion.h / 2 };
 	
 	SDL_RenderCopyEx(renderer, texture, nullptr, &portion, angle * (180.0 / M_PI), &center, SDL_FLIP_NONE);

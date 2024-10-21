@@ -3,6 +3,7 @@
 #include <SDL.h>
 #include <iostream>
 #include "Player.h"
+#include "FontRenderer.h"
 
 const int screenWeight = 800;
 const int screenHeight = 600;
@@ -32,6 +33,8 @@ private:
 	SDL_Window* window;
 	SDL_Surface* screenSurface;
 	SDL_Renderer* renderer;
+
+	std::unique_ptr<FontRenderer> fontRenderer;
 
 	Player* player;
 };
