@@ -42,6 +42,10 @@ void Player::render()
 	portion.w = (int)playerWidth;
 	portion.h = (int)playerWidth;
 	SDL_RenderCopy(renderer, texture, nullptr, &portion);
+
+	SDL_Point p = { portion.w / 2, portion.h / 2 };
+	
+	//SDL_RenderCopyEx()
 }
 
 void Player::update() 

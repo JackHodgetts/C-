@@ -17,14 +17,29 @@ public:
 	void update();
 	void clean();
 
-	void moveRight() 
+	void moveForward() 
 {
 		x += moveSpeed;
 	}
 
-	void moveLeft() 
+	void moveBackward() 
 	{
 		x -= moveSpeed;
+	}
+
+	void rotateRight() 
+	{
+		angle += 0.1f;
+	}
+
+	void rotateLeft() 
+	{
+		angle -= 0.1f;
+	}
+
+	float getAngle() 
+	{
+		return;
 	}
 
 private:
@@ -32,6 +47,8 @@ private:
 	int x = 0;
 	int y = 0;
 	int moveSpeed = 10;
+
+	float angle = 0.0f;
 
 	int windowWidth = 0;
 	int windowHeight = 0;

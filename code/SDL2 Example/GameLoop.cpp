@@ -48,19 +48,34 @@ void GameLoop::render()
 	SDL_RenderPresent(renderer);
 }
 
-void GameLoop::handleInput(SDL_Scancode& keyScanCode) 
+void GameLoop::handleInput(SDL_Scancode& keyScanCode)
 {
 	switch (keyScanCode) {
 	case SDL_SCANCODE_UP:
-		player->moveRight();
+		player->moveForward();
 		break;
-	}
 
-	switch (keyScanCode) {
 	case SDL_SCANCODE_DOWN:
-		player->moveLeft();
+		player->moveBackward();
 		break;
+
+
+
+	case SDL_SCANCODE_RIGHT:
+
+		player->rotateRight();
+
+
+
+	case SDL_SCANCODE_LEFT:
+
+		player->rotateLeft();
+
+	default: break;
+
 	}
+	
+
 }
 
 bool GameLoop::keepAlive()
