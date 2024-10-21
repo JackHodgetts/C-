@@ -64,14 +64,17 @@ void GameLoop::handleInput(SDL_Scancode& keyScanCode)
 	case SDL_SCANCODE_RIGHT:
 
 		player->rotateRight();
+		break;
 
 
 
 	case SDL_SCANCODE_LEFT:
 
 		player->rotateLeft();
+		break;
 
-	default: break;
+	default: 
+		break;
 
 	}
 	

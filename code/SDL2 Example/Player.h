@@ -3,6 +3,7 @@
 #include <SDL.h>
 #include <SDL_image.h>
 #include <iostream>
+#include <cmath>
 
 
 class Player
@@ -17,29 +18,17 @@ public:
 	void update();
 	void clean();
 
-	void moveForward() 
-{
-		x += moveSpeed;
-	}
+	void moveForward();
 
-	void moveBackward() 
-	{
-		x -= moveSpeed;
-	}
+	void moveBackward();
 
-	void rotateRight() 
-	{
-		angle += 0.1f;
-	}
-
-	void rotateLeft() 
-	{
-		angle -= 0.1f;
-	}
+	void rotateRight();
+		
+	void rotateLeft();
 
 	float getAngle() 
 	{
-		return;
+		return angle;
 	}
 
 private:

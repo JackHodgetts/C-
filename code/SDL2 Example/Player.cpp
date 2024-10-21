@@ -41,16 +41,45 @@ void Player::render()
 	float playerWidth = 0.15f * (float)windowWidth;
 	portion.w = (int)playerWidth;
 	portion.h = (int)playerWidth;
-	SDL_RenderCopy(renderer, texture, nullptr, &portion);
 
-	SDL_Point p = { portion.w / 2, portion.h / 2 };
+	SDL_Point center = { portion.w / 2, portion.h / 2 };
 	
-	//SDL_RenderCopyEx()
+	SDL_RenderCopyEx(renderer, texture, nullptr, &portion, angle * (180.0 / M_PI), &center, SDL_FLIP_NONE);
 }
 
 void Player::update() 
 {
 
+}
+
+void Player::moveForward() 
+{
+	x += (int)(moveSpeed * cos(angle));
+	y += (int)(moveSpeed * sin(angle));
+}
+
+void Player::moveBackward() 
+{
+	x -= (int)(moveSpeed * cos(angle));
+	y -= (int)(moveSpeed * sin(angle));
+}
+
+void Player::rotateRight() 
+{
+	angle += 0.2f;
+	if (angle > 2 * M_PI) 
+	{
+		angle -= 2 * M_PI;
+	}
+}
+
+void Player::rotateLeft() 
+{
+	angle -= 0.2f;
+	if (angle < 2 * M_PI) 
+	{
+		angle += 2 * M_PI;
+	}
 }
 
 void Player::clean() 
