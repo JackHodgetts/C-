@@ -28,9 +28,9 @@ void FontRenderer::clean()
 void FontRenderer::render(std::string text) 
 {
 	SDL_Color colour = SDL_Color();
-	colour.r = 120; //red
+	colour.r = 0; //red
 	colour.g = 0; //green
-	colour.b = 60; //blue
+	colour.b = 0; //blue
 	colour.a = 255; //trasparency
 
 	//the following creates an image  representing the text that we input
