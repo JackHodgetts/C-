@@ -48,7 +48,7 @@ void GameLoop::render()
 {
 	SDL_RenderClear(renderer);
 	player->render();
-	//fontRenderer->render("Hello");
+	fontRenderer->render("Hello");
 	SDL_RenderPresent(renderer);
 }
 
