@@ -63,14 +63,10 @@ void GameLoop::handleInput(SDL_Scancode& keyScanCode)
 		player->moveBackward();
 		break;
 
-
-
 	case SDL_SCANCODE_RIGHT:
 
 		player->rotateRight();
 		break;
-
-
 
 	case SDL_SCANCODE_LEFT:
 
@@ -81,7 +77,6 @@ void GameLoop::handleInput(SDL_Scancode& keyScanCode)
 		break;
 
 	}
-	
 
 }
 
