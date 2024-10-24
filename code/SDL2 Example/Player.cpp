@@ -39,8 +39,9 @@ void Player::render()
 	portion.h = 120;
 
 	float playerWidth = 0.13f * (float)windowWidth;
+	float playerHeight = 0.15f * (float)windowHeight;
 	portion.w = (int)playerWidth;
-	portion.h = (int)playerWidth;
+	portion.h = (int)playerHeight;
 
 
 	SDL_Point center = { portion.w / 2, portion.h / 2 };
