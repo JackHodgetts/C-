@@ -17,6 +17,10 @@ int TiledMap::init()
 
 void TiledMap::render()
 {
+
+	const int renderTileSizePx = sourceTileSizePx;
+
+
 	for (int i = 0; i < mapHeight; i++) {
 		for (int j = 0; j < mapWidth; j++) {
 
@@ -27,10 +31,10 @@ void TiledMap::render()
 			sourceRect.w = sourceTileSizePx;
 
 			SDL_Rect renderRect;
-			renderRect.x = j * tileWidth;
-			renderRect.y = i * tileHeight;
-			renderRect.h = tileHeight;
-			renderRect.w = tileWidth;
+			renderRect.x = j * renderTileSizePx;
+			renderRect.y = i * renderTileSizePx;
+			renderRect.h = renderTileSizePx;
+			renderRect.w = renderTileSizePx;
 
 			SDL_RenderCopy(renderer, texture, &sourceRect, &renderRect);
 		}

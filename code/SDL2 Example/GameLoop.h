@@ -24,7 +24,7 @@ public:
 
 	void clean();
 
-	SDL_Renderer* getRenderer() 
+	SDL_Renderer* getRenderer()
 	{
 		return renderer;
 	}
