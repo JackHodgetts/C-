@@ -4,6 +4,7 @@
 #include <iostream>
 #include "Player.h"
 #include "FontRenderer.h"
+#include "TiledMap.h"
 
 const int screenWeight = 800;
 const int screenHeight = 600;
@@ -35,6 +36,7 @@ private:
 	SDL_Renderer* renderer;
 
 	std::unique_ptr<FontRenderer> fontRenderer;
+	std::unique_ptr<TiledMap> tiledMap;
 
 	Player* player;
 };

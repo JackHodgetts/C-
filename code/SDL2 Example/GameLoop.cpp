@@ -41,14 +41,18 @@ int GameLoop::init()
 	fontRenderer = std::unique_ptr<FontRenderer>(new FontRenderer(renderer));
 	fontRenderer->init();
 
+	tiledMap = std::unique_ptr<TiledMap>(new TiledMap(renderer, "assets/TileMap.png"));
+	tiledMap->init();
+
 	return 0;
 }
 
 void GameLoop::render()
 {
 	SDL_RenderClear(renderer);
+	tiledMap->render();
 	player->render();
-	fontRenderer->render("Hello World!");
+	//fontRenderer->render("Hello World!");
 	SDL_RenderPresent(renderer);
 }
 
@@ -111,6 +115,7 @@ void GameLoop::clean()
 {
 	player->clean();
 	fontRenderer->clean();
+	tiledMap->clean();
 
 	delete player;
 
