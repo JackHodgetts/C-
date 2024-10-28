@@ -6,8 +6,8 @@
 #include "FontRenderer.h"
 #include "TiledMap.h"
 
-const int screenWeight = 800;
-const int screenHeight = 600;
+const int screenWeight = 1000;
+const int screenHeight = 800;
 
 class GameLoop
 {

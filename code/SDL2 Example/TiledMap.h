@@ -5,14 +5,20 @@
 #include <SDL_image.h>
 
 
-const int mapWidth = 4;
-const int mapHeight = 4;
+const int mapWidth = 10;
+const int mapHeight = 10;
 const int map[mapHeight][mapWidth] =
 {
-	{1, 1, 1, 1},
-	{1, 0, 0, 1},
-	{1, 0, 0, 1},
-	{1, 1, 1, 1}
+	{1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	{1, 0, 0, 2, 0, 0, 0, 0, 0, 1},
+	{1, 0, 0, 2, 0, 0, 0, 2, 0, 1},
+	{1, 0, 0, 0, 0, 0, 0, 2, 0, 1},
+	{1, 0, 0, 0, 3, 0, 0, 0, 0, 1},
+	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	{1, 0, 0, 0, 2, 2, 2, 0, 0, 1},
+	{1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+	{1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
 };
 
 
@@ -29,8 +35,8 @@ public:
 private:
 
 	const int sourceTileSizePx = 70;
-	const int tileWidth = 180;
-	const int tileHeight = 160;
+	const int tileWidth = 80;
+	const int tileHeight = 60;
 
 	std::string filename;
 	SDL_Renderer* renderer;
