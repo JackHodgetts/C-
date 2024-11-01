@@ -1,4 +1,5 @@
 #include "Player.h"
+#include "TiledMap.h"
 
 Player::Player(SDL_Renderer* sdlRenderer)
 {
@@ -33,13 +34,13 @@ void Player::init()
 void Player::render() 
 {
 	SDL_Rect portion = SDL_Rect();
-	portion.x = x;
-	portion.y = y;
+	portion.x = x + 70;
+	portion.y = y + 64;
 	portion.w = 120;	
 	portion.h = 120;
 
-	float playerWidth = 0.12f * (float)windowWidth;
-	float playerHeight = 0.15f * (float)windowHeight;
+	float playerWidth = 0.1f * (float)windowWidth;
+	float playerHeight = 0.13f * (float)windowHeight;
 	portion.w = (int)playerWidth;
 	portion.h = (int)playerHeight;
 

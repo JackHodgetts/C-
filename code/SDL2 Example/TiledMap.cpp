@@ -18,6 +18,7 @@ int TiledMap::init()
 void TiledMap::render()
 {
 
+	bool any_collision = false;
 
 	for (int i = 0; i < mapHeight; i++) {
 		for (int j = 0; j < mapWidth; j++) {
@@ -35,7 +36,20 @@ void TiledMap::render()
 			renderRect.w = tileWidth;
 
 			SDL_RenderCopy(renderer, texture, &sourceRect, &renderRect);
+
+			if (map[i][j] == 1) 
+			{
+				if (SDL_HasIntersection(&portion, &renderRect))
+				{
+					any_collision = true;
+				}
+			}
 		}
+	}
+
+	if (any_collision) 
+	{
+		std::cout << "Collision detected!" << std::endl;
 	}
 }
 
