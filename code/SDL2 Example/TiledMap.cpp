@@ -18,7 +18,7 @@ int TiledMap::init()
 void TiledMap::render()
 {
 
-	bool any_collision = false;
+	//bool any_collision = false;
 
 	for (int i = 0; i < mapHeight; i++) {
 		for (int j = 0; j < mapWidth; j++) {
@@ -39,7 +39,7 @@ void TiledMap::render()
 
 			/*if (map[i][j] == 1)
 			{
-				if (SDL_HasIntersection(&portion, &renderRect))
+				if (SDL_HasIntersection(&playerPortion, &renderRect))
 				{
 					any_collision = true;
 				}
@@ -47,10 +47,10 @@ void TiledMap::render()
 		}
 	}
 
-	if (any_collision) 
+	/*if (any_collision)
 	{
 		std::cout << "Collision detected!" << std::endl;
-	}
+	}*/
 }
 
 void TiledMap::clean()

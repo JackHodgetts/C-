@@ -33,9 +33,9 @@ void Player::init()
 
 void Player::render() 
 {
-	SDL_Rect portion = SDL_Rect();
-	portion.x = x + 70;
-	portion.y = y + 64;
+	SDL_Rect portion;
+	portion.x = x;
+	portion.y = y;
 	portion.w = 120;	
 	portion.h = 120;
 
@@ -71,7 +71,7 @@ void Player::rotateRight()
 {
 	angle += 0.2f;
 	if (angle > 2 * M_PI) 
-	{
+	{	
 		angle -= 2 * M_PI;
 	}
 }
