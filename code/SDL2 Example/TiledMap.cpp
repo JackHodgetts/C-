@@ -37,13 +37,13 @@ void TiledMap::render()
 
 			SDL_RenderCopy(renderer, texture, &sourceRect, &renderRect);
 
-			if (map[i][j] == 1) 
+			/*if (map[i][j] == 1)
 			{
 				if (SDL_HasIntersection(&portion, &renderRect))
 				{
 					any_collision = true;
 				}
-			}
+			}*/
 		}
 	}
 
