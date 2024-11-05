@@ -12,8 +12,6 @@ public:
 	
 	Player(SDL_Renderer* sdlRenderer);
 
-	//SDL_Rect portion;
-
 
 	void init();
 	void render();

@@ -35,8 +35,8 @@ void Player::render()
 {
 	portion.x = x + 82;
 	portion.y = y + 72;
-	//portion.w = 120;	
-	//portion.h = 120;
+	portion.w = 120;	
+	portion.h = 120;
 
 	float playerWidth = 0.1f * (float)windowWidth;
 	float playerHeight = 0.13f * (float)windowHeight;
