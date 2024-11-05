@@ -5,6 +5,7 @@
 #include "Player.h"
 #include "FontRenderer.h"
 #include "TiledMap.h"
+#include "TextRenderer.h"
 
 const int screenWeight = 1000;
 const int screenHeight = 800;

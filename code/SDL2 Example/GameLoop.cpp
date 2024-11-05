@@ -38,6 +38,8 @@ int GameLoop::init()
 
 	player->init();
 
+	textRenderer = new TextRenderer("sonic_comic.tff", 28);
+
 	fontRenderer = std::unique_ptr<FontRenderer>(new FontRenderer(renderer));
 	fontRenderer->init();
 
