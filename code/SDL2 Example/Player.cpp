@@ -33,9 +33,8 @@ void Player::init()
 
 void Player::render() 
 {
-	SDL_Rect portion;
-	portion.x = x;
-	portion.y = y;
+	portion.x = x + 82;
+	portion.y = y + 72;
 	portion.w = 120;	
 	portion.h = 120;
 
@@ -59,12 +58,28 @@ void Player::moveForward()
 {
 	x += (int)(moveSpeed * cos(angle));
 	y += (int)(moveSpeed * sin(angle));
+
+	//portion.x += (int)(moveSpeed * cos(angle));
+	//portion.y += (int)(moveSpeed * cos(angle));
+
+	if (checkCollision(portion)) 
+	{
+		std::cout << "Check:)";
+		x -= (int)(moveSpeed * cos(angle));
+		y -= (int)(moveSpeed * sin(angle));
+	}
 }
 
 void Player::moveBackward() 
 {
 	x -= (int)(moveSpeed * cos(angle));
 	y -= (int)(moveSpeed * sin(angle));
+
+	if (checkCollision(portion))
+	{
+		x += (int)(moveSpeed * cos(angle));
+		y += (int)(moveSpeed * sin(angle));
+	}
 }
 
 void Player::rotateRight() 

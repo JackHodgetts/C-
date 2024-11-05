@@ -21,6 +21,9 @@ const int map[mapHeight][mapWidth] =
 	{1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
 };
 
+bool checkCollision(SDL_Rect portion);
+const int tileWidth = 80;
+const int tileHeight = 60;
 
 
 class TiledMap
@@ -35,8 +38,6 @@ public:
 private:
 
 	const int sourceTileSizePx = 70;
-	const int tileWidth = 80;
-	const int tileHeight = 60;
 
 	std::string filename;
 	SDL_Renderer* renderer;

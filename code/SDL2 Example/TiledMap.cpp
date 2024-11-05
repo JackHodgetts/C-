@@ -1,4 +1,5 @@
 #include "TiledMap.h"
+#include "Player.h"
 
 TiledMap::TiledMap(SDL_Renderer* sdlRenderer, std::string tileMapfilename)
 {
@@ -18,8 +19,6 @@ int TiledMap::init()
 void TiledMap::render()
 {
 
-	//bool any_collision = false;
-
 	for (int i = 0; i < mapHeight; i++) {
 		for (int j = 0; j < mapWidth; j++) {
 
@@ -37,20 +36,37 @@ void TiledMap::render()
 
 			SDL_RenderCopy(renderer, texture, &sourceRect, &renderRect);
 
-			/*if (map[i][j] == 1)
+		}
+	}
+}
+
+bool checkCollision(SDL_Rect portion)
+{
+
+	for (int i = 0; i < mapHeight; i++)
+	{
+		for (int j = 0; j < mapWidth; j++)
+		{
+			int t = map[i][j];
+			if (t == 1)
 			{
-				if (SDL_HasIntersection(&playerPortion, &renderRect))
+				SDL_Rect wallRect;
+				wallRect.x = j * tileWidth;
+				wallRect.y = i * tileHeight;
+				wallRect.h = tileHeight;
+				wallRect.w = tileWidth;
+
+
+				if (SDL_HasIntersection(&portion, &wallRect)) 
 				{
-					any_collision = true;
+					std::cout << "Hi";
+					return true;
 				}
-			}*/
+			}
 		}
 	}
 
-	/*if (any_collision)
-	{
-		std::cout << "Collision detected!" << std::endl;
-	}*/
+	return false;
 }
 
 void TiledMap::clean()
