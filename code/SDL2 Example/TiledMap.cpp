@@ -59,7 +59,6 @@ bool checkCollision(SDL_Rect portion)
 
 				if (SDL_HasIntersection(&portion, &wallRect)) 
 				{
-					std::cout << "Hi";
 					return true;
 				}
 			}

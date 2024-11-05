@@ -35,8 +35,8 @@ void Player::render()
 {
 	portion.x = x + 82;
 	portion.y = y + 72;
-	portion.w = 120;	
-	portion.h = 120;
+	//portion.w = 120;	
+	//portion.h = 120;
 
 	float playerWidth = 0.1f * (float)windowWidth;
 	float playerHeight = 0.13f * (float)windowHeight;
@@ -59,14 +59,11 @@ void Player::moveForward()
 	x += (int)(moveSpeed * cos(angle));
 	y += (int)(moveSpeed * sin(angle));
 
-	//portion.x += (int)(moveSpeed * cos(angle));
-	//portion.y += (int)(moveSpeed * cos(angle));
-
 	if (checkCollision(portion)) 
 	{
 		std::cout << "Check:)";
-		x -= (int)(moveSpeed * cos(angle));
-		y -= (int)(moveSpeed * sin(angle));
+		x -= (int)((moveSpeed + 15) * cos(angle));
+		y -= (int)((moveSpeed + 15) * sin(angle));
 	}
 }
 

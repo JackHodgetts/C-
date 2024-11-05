@@ -22,8 +22,8 @@ const int map[mapHeight][mapWidth] =
 };
 
 bool checkCollision(SDL_Rect portion);
-const int tileWidth = 80;
-const int tileHeight = 60;
+const int tileWidth = 70;
+const int tileHeight = 70;
 
 
 class TiledMap
