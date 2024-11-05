@@ -1,7 +1,7 @@
 #include "Player.h"
 #include "TiledMap.h"
 
-Player::Player(SDL_Renderer* sdlRenderer)
+Player::Player(SDL_Renderer* sdlRenderer) : x(100), y(100)
 {
 	renderer = sdlRenderer;
 	windowWidth = 800;
@@ -33,10 +33,10 @@ void Player::init()
 
 void Player::render() 
 {
-	portion.x = x + 82;
-	portion.y = y + 72;
-	portion.w = 120;	
-	portion.h = 120;
+	portion.x = x;
+	portion.y = y;
+	portion.w = tileWidth;	
+	portion.h = tileHeight;
 
 	float playerWidth = 0.1f * (float)windowWidth;
 	float playerHeight = 0.13f * (float)windowHeight;
@@ -56,26 +56,49 @@ void Player::update()
 
 void Player::moveForward() 
 {
-	x += (int)(moveSpeed * cos(angle));
-	y += (int)(moveSpeed * sin(angle));
+	int newX = x + (int)(moveSpeed * cos(angle));
+	int newY = y + (int)(moveSpeed * sin(angle));
 
-	if (checkCollision(portion)) 
+	x = newX;
+	portion.x = x; 
+
+	if (checkCollision(portion))
 	{
-		std::cout << "Check:)";
-		x -= (int)((moveSpeed + 15) * cos(angle));
-		y -= (int)((moveSpeed + 15) * sin(angle));
+		x -= (int)(moveSpeed * cos(angle));
+		portion.x = x;
+	}
+
+	y = newY;
+	portion.y = y; 
+
+	if (checkCollision(portion))
+	{
+		y -= (int)(moveSpeed * sin(angle));
+		portion.y = y;
 	}
 }
 
 void Player::moveBackward() 
 {
-	x -= (int)(moveSpeed * cos(angle));
-	y -= (int)(moveSpeed * sin(angle));
+	int newX = x - (int)(moveSpeed * cos(angle));
+	int newY = y - (int)(moveSpeed * sin(angle));
+
+	x = newX;
+	portion.x = x; 
 
 	if (checkCollision(portion))
 	{
 		x += (int)(moveSpeed * cos(angle));
+		portion.x = x; 
+	}
+
+	y = newY;
+	portion.y = y; 
+
+	if (checkCollision(portion))
+	{
 		y += (int)(moveSpeed * sin(angle));
+		portion.y = y;
 	}
 }
 
