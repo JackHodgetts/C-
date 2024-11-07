@@ -54,6 +54,8 @@ void Player::update()
 
 }
 
+//Testing
+
 void Player::moveForward() 
 {
 	int newX = x + (int)(moveSpeed * cos(angle));
