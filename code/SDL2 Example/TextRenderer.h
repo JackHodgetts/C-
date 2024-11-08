@@ -1,4 +1,4 @@
-#pragma once
+/*#pragma once
 
 #include <SDL_ttf.h>
 #include <iostream>
@@ -21,5 +21,5 @@ public:
 private:
 
 	TTF_Font* font;
-};
+};*/
 
