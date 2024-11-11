@@ -5,9 +5,9 @@
 #include "Player.h"
 #include "FontRenderer.h"
 #include "TiledMap.h"
-//#include "TextRenderer.h"
+#include "TextRenderer.h"
 
-const int screenWeight = 1000;
+const int screenWeight = 1200;
 const int screenHeight = 800;
 
 class GameLoop
@@ -35,7 +35,7 @@ private:
 	SDL_Window* window;
 	SDL_Surface* screenSurface;
 	SDL_Renderer* renderer;
-	//TextRenderer* textRenderer;
+	TextRenderer* textRenderer;
 
 	std::unique_ptr<FontRenderer> fontRenderer;
 	std::unique_ptr<TiledMap> tiledMap;

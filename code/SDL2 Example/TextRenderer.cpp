@@ -1,10 +1,10 @@
-/*#include "TextRenderer.h"
+#include "TextRenderer.h"
 #include <iostream>
 
 
 TextRenderer::TextRenderer(string PathToTTF_File, int fontsize) 
 {
-	if (TFF_Init() < 0)
+	if (TTF_Init() < 0)
 	{
 		cout << "Unable to initialise SDL2_TTF\n";
 		cout << SDL_GetError();
@@ -51,4 +51,4 @@ void TextRenderer::RenderText(SDL_Renderer* renderer, string textToRender, int x
 void TextRenderer::SetFontSize(int newSize)
 {
 	TTF_SetFontSize(font, newSize);
-}*/
+}

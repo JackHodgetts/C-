@@ -1,4 +1,5 @@
 #include "GameLoop.h"
+#include <sstream>
 
 int GameLoop::init() 
 {
@@ -20,7 +21,7 @@ int GameLoop::init()
 	}
 
 	renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
-	SDL_SetRenderDrawColor(renderer, 68, 230, 60, 255);
+	SDL_SetRenderDrawColor(renderer, 84, 84, 84, 255);
 	SDL_RenderClear(renderer);
 
 	SDL_RenderPresent(renderer);
@@ -38,7 +39,7 @@ int GameLoop::init()
 
 	player->init();
 
-	//textRenderer = new TextRenderer("sonic_comic.tff", 28);
+	textRenderer = new TextRenderer("assets/OpenSans-Regular.ttf", 28);
 
 	fontRenderer = std::unique_ptr<FontRenderer>(new FontRenderer(renderer));
 	fontRenderer->init();
@@ -54,7 +55,11 @@ void GameLoop::render()
 	SDL_RenderClear(renderer);
 	tiledMap->render();
 	player->render();
-	//fontRenderer->render("Hello World!");
+	
+	stringstream health;
+	health << "health: ";
+	textRenderer->RenderText(renderer, health.str(), 700, 10);
+
 	SDL_RenderPresent(renderer);
 }
 
