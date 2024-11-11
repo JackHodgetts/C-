@@ -137,6 +137,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="BulletManager.cpp" />
     <ClCompile Include="FontRenderer.cpp" />
     <ClCompile Include="GameLoop.cpp" />
     <ClCompile Include="Main.cpp" />
@@ -145,6 +146,7 @@
     <ClCompile Include="TiledMap.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="BulletManager.h" />
     <ClInclude Include="FontRenderer.h" />
     <ClInclude Include="GameLoop.h" />
     <ClInclude Include="Player.h" />
