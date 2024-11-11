@@ -41,9 +41,6 @@ int GameLoop::init()
 
 	textRenderer = new TextRenderer("assets/OpenSans-Regular.ttf", 28);
 
-	fontRenderer = std::unique_ptr<FontRenderer>(new FontRenderer(renderer));
-	fontRenderer->init();
-
 	tiledMap = std::unique_ptr<TiledMap>(new TiledMap(renderer, "assets/TileMap.png"));
 	tiledMap->init();
 
@@ -56,9 +53,12 @@ void GameLoop::render()
 	tiledMap->render();
 	player->render();
 	
-	stringstream health;
-	health << "health: ";
-	textRenderer->RenderText(renderer, health.str(), 700, 10);
+	stringstream Health;
+	Health << "health: ";
+	textRenderer->RenderText(renderer, Health.str(), 700, 10);
+	stringstream Ammo;
+	Ammo << "Ammo: ";
+	textRenderer->RenderText(renderer, Ammo.str(), 700, 50);
 
 	SDL_RenderPresent(renderer);
 }
@@ -121,7 +121,6 @@ void GameLoop::update()
 void GameLoop::clean()
 {
 	player->clean();
-	fontRenderer->clean();
 	tiledMap->clean();
 
 	delete player;

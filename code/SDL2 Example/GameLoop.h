@@ -3,7 +3,6 @@
 #include <SDL.h>
 #include <iostream>
 #include "Player.h"
-#include "FontRenderer.h"
 #include "TiledMap.h"
 #include "TextRenderer.h"
 
@@ -37,7 +36,6 @@ private:
 	SDL_Renderer* renderer;
 	TextRenderer* textRenderer;
 
-	std::unique_ptr<FontRenderer> fontRenderer;
 	std::unique_ptr<TiledMap> tiledMap;
 
 	Player* player;
