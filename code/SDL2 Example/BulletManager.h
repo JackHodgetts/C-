@@ -1,0 +1,89 @@
+#pragma once
+
+#include <SDL.h>
+#include <SDL_image.h>
+
+#include <vector>
+#include <math.h>
+#include <algorithm>
+
+#include "Player.h"
+
+#define PI 3.141592265
+
+using namespace std;
+
+struct Bullet 
+{
+	float x, y, rotation, distance;
+};
+
+class BulletManager
+{
+public:
+
+	BulletManager(SDL_Renderer * renderer, Player * player) : renderer(renderer), player(player){}
+
+	void init() 
+	{
+		SDL_Surface* surface = IMG_Load("assets/bullet.png");
+		this->bulletTexture = SDL_CreateTextureFromSurface(this->renderer, surface);
+		SDL_FreeSurface(surface);
+	}
+
+	void update() 
+	{
+		for (auto& b : bullets) 
+		{
+			b.x += sin(b.rotation * PI / 180.0f) * BULLET_VELOCITY;
+			b.y -= cos(b.rotation * PI / 180.0f) * BULLET_VELOCITY;
+			b.distance += BULLET_VELOCITY;
+		}
+
+		auto remove = std::remove_if(bullets.begin(), bullets.end(), [](const Bullet& b) { return b.distance > 1000; });
+		bullets.erase(remove, bullets.end());
+
+	}
+
+	void processInput(bool* keyDown) 
+	{
+		if (keyDown[SDL_SCANCODE_SPACE]) 
+		{
+			if (SDL_GetTicks() - lastShot > SHOOT_TIMER_MS) 
+			{
+				bullets.push_back(Bullet{ 315.0f, 230.0f, player->getAngle(), 0.0f });
+				lastShot = SDL_GetTicks();
+			}
+		}
+	}
+
+	void draw() 
+	{
+		SDL_Point center = { 5, 5 };
+		for (auto& b : bullets) {
+			SDL_Rect dest = { b.x, b.y, 10, 10 };
+			SDL_RenderCopyEx(renderer, bulletTexture, 0, &dest, b.rotation, &center, SDL_FLIP_NONE);
+		}
+	}
+
+	void clean() 
+	{
+		SDL_DestroyTexture(this->bulletTexture);
+	}
+
+	
+private:
+	SDL_Renderer* renderer;
+	SDL_Texture* bulletTexture;
+	vector<Bullet> bullets;
+
+	Player* player;
+
+	const int SHOOT_TIMER_MS = 300;
+
+	unsigned int lastShot = 0;
+
+	const int BULLET_VELOCITY = 15;
+
+};
+
