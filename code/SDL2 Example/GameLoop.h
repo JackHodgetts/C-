@@ -5,6 +5,7 @@
 #include "Player.h"
 #include "TiledMap.h"
 #include "TextRenderer.h"
+#include "BulletManager.h"
 
 const int screenWeight = 1200;
 const int screenHeight = 800;
@@ -21,6 +22,8 @@ public:
 	void render();
 
 	void handleInput(SDL_Scancode& keyScanCode);
+	
+	void draw();
 
 	void clean();
 
@@ -35,6 +38,8 @@ private:
 	SDL_Surface* screenSurface;
 	SDL_Renderer* renderer;
 	TextRenderer* textRenderer;
+
+	BulletManager* bm;
 
 	std::unique_ptr<TiledMap> tiledMap;
 

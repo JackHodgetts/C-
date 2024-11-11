@@ -45,16 +45,16 @@ public:
 
 	}
 
-	void processInput(bool* keyDown) 
+	void processInput() 
 	{
-		if (keyDown[SDL_SCANCODE_SPACE]) 
+		
+		if (SDL_GetTicks() - lastShot > SHOOT_TIMER_MS) 
 		{
-			if (SDL_GetTicks() - lastShot > SHOOT_TIMER_MS) 
-			{
-				bullets.push_back(Bullet{ 315.0f, 230.0f, player->getAngle(), 0.0f });
-				lastShot = SDL_GetTicks();
-			}
+			bullets.push_back(Bullet{ player->getX(), player->getY(), player->getAngle(), 0.0f });
+			lastShot = SDL_GetTicks();
+			std::cout << "Bullet fire at" << lastShot << " ms\n";
 		}
+		
 	}
 
 	void draw() 

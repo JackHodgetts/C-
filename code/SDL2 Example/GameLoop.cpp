@@ -44,6 +44,9 @@ int GameLoop::init()
 	tiledMap = std::unique_ptr<TiledMap>(new TiledMap(renderer, "assets/TileMap.png"));
 	tiledMap->init();
 
+	bm = new BulletManager(this->renderer, this->player);
+	bm->init();
+
 	return 0;
 }
 
@@ -84,6 +87,12 @@ void GameLoop::handleInput(SDL_Scancode& keyScanCode)
 		player->rotateLeft();
 		break;
 
+	case SDL_SCANCODE_SPACE:
+
+		std::cout << "Spacebar was pressed\n";
+		bm->processInput();
+		break;
+
 	default: 
 		break;
 
@@ -114,7 +123,12 @@ bool GameLoop::keepAlive()
 
 void GameLoop::update() 
 {
+	bm->update();
+}
 
+void GameLoop::draw()
+{
+	bm->draw();
 }
 
 
@@ -122,6 +136,7 @@ void GameLoop::clean()
 {
 	player->clean();
 	tiledMap->clean();
+	bm->clean();
 
 	delete player;
 

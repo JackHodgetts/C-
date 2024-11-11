@@ -31,6 +31,9 @@ public:
 		return angle;
 	}
 
+	float getX() const { return x; }
+	float getY() const { return y; }
+
 private:
 
 	int x = 0;
