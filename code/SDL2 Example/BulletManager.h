@@ -47,7 +47,6 @@ public:
 
 	void processInput() 
 	{
-		
 		if (SDL_GetTicks() - lastShot > SHOOT_TIMER_MS) 
 		{
 			bullets.push_back(Bullet{ player->getX(), player->getY(), player->getAngle(), 0.0f });
@@ -61,9 +60,8 @@ public:
 	{
 		SDL_Point center = { 5, 5 };
 		for (auto& b : bullets) {
-			SDL_Rect dest = { b.x, b .y, 100, 100 };
+			SDL_Rect dest = { b.x, b.y, 20, 20 };
 			SDL_RenderCopyEx(renderer, bulletTexture, 0, &dest, b.rotation, &center, SDL_FLIP_NONE);
-			std::cout << "Draw to screen\n";
 		}
 	}
 
