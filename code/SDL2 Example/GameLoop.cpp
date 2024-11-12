@@ -55,9 +55,10 @@ void GameLoop::render()
 	SDL_RenderClear(renderer);
 	tiledMap->render();
 	player->render();
+	bm->draw();
 	
 	stringstream Health;
-	Health << "health: ";
+	Health << "Health: ";
 	textRenderer->RenderText(renderer, Health.str(), 700, 10);
 	stringstream Ammo;
 	Ammo << "Ammo: ";
@@ -126,11 +127,10 @@ void GameLoop::update()
 	bm->update();
 }
 
-void GameLoop::draw()
-{
-	bm->draw();
-}
-
+//void GameLoop::draw() 
+//{
+//	bm->draw();
+//}
 
 void GameLoop::clean()
 {

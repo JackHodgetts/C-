@@ -36,7 +36,7 @@ public:
 		for (auto& b : bullets) 
 		{
 			b.x += sin(b.rotation * PI / 180.0f) * BULLET_VELOCITY;
-			b.y -= cos(b.rotation * PI / 180.0f) * BULLET_VELOCITY;
+			b.y += cos(b.rotation * PI / 180.0f) * BULLET_VELOCITY;
 			b.distance += BULLET_VELOCITY;
 		}
 
@@ -61,8 +61,9 @@ public:
 	{
 		SDL_Point center = { 5, 5 };
 		for (auto& b : bullets) {
-			SDL_Rect dest = { b.x, b.y, 10, 10 };
+			SDL_Rect dest = { b.x, b .y, 100, 100 };
 			SDL_RenderCopyEx(renderer, bulletTexture, 0, &dest, b.rotation, &center, SDL_FLIP_NONE);
+			std::cout << "Draw to screen\n";
 		}
 	}
 
@@ -83,7 +84,7 @@ private:
 
 	unsigned int lastShot = 0;
 
-	const int BULLET_VELOCITY = 15;
+	const float BULLET_VELOCITY = 0.1;
 
 };
 

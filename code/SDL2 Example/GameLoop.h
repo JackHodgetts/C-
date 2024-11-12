@@ -22,8 +22,8 @@ public:
 	void render();
 
 	void handleInput(SDL_Scancode& keyScanCode);
-	
-	void draw();
+
+	//void draw();
 
 	void clean();
 
