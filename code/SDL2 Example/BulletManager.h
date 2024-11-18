@@ -35,8 +35,8 @@ public:
 	{
 		for (auto& b : bullets) 
 		{
-			b.x += sin(b.rotation * PI / 180.0f) * BULLET_VELOCITY;
-			b.y += cos(b.rotation * PI / 180.0f) * BULLET_VELOCITY;
+			b.x += cos(b.rotation * PI / 180.0f) * BULLET_VELOCITY;
+			b.y -= sin(b.rotation * PI / 180.0f) * BULLET_VELOCITY;
 			b.distance += BULLET_VELOCITY;
 		}
 
@@ -49,6 +49,9 @@ public:
 	{
 		if (SDL_GetTicks() - lastShot > SHOOT_TIMER_MS) 
 		{
+			//float bulletStartX = player->getX() + player->getWidth() / 2.0f;
+			//float bulletStartY = player->getY() + player->getHeight() / 2.0f;
+
 			bullets.push_back(Bullet{ player->getX(), player->getY(), player->getAngle(), 0.0f });
 			lastShot = SDL_GetTicks();
 			std::cout << "Bullet fire at" << lastShot << " ms\n";
@@ -82,7 +85,7 @@ private:
 
 	unsigned int lastShot = 0;
 
-	const float BULLET_VELOCITY = 0.05;
+	const float BULLET_VELOCITY = 0.1;
 
 };
 
