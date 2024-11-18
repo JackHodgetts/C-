@@ -82,7 +82,7 @@ private:
 
 	unsigned int lastShot = 0;
 
-	const float BULLET_VELOCITY = 0.1;
+	const float BULLET_VELOCITY = 0.05;
 
 };
 
