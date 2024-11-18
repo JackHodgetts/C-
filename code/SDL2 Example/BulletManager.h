@@ -58,7 +58,7 @@ public:
 
 	void draw() 
 	{
-		SDL_Point center = { 5, 5 };
+		SDL_Point center = { 5, 5 }; //needs to be changed for my character
 		for (auto& b : bullets) {
 			SDL_Rect dest = { b.x, b.y, 20, 20 };
 			SDL_RenderCopyEx(renderer, bulletTexture, 0, &dest, b.rotation, &center, SDL_FLIP_NONE);
