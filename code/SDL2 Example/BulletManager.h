@@ -26,7 +26,7 @@ public:
 
 	void init() 
 	{
-		SDL_Surface* surface = IMG_Load("assets/bullet.png");
+		SDL_Surface* surface = IMG_Load("assets/bullet2.png");
 		this->bulletTexture = SDL_CreateTextureFromSurface(this->renderer, surface);
 		SDL_FreeSurface(surface);
 	}
@@ -35,8 +35,8 @@ public:
 	{
 		for (auto& b : bullets) 
 		{
-			b.x += cos(b.rotation * PI / 180.0f) * BULLET_VELOCITY;
-			b.y -= sin(b.rotation * PI / 180.0f) * BULLET_VELOCITY;
+			b.x += cos(b.rotation /* * PI / 180.0f */) * BULLET_VELOCITY;
+			b.y -= sin(-b.rotation /* * PI / 180.0f */) * BULLET_VELOCITY;
 			b.distance += BULLET_VELOCITY;
 		}
 
@@ -52,7 +52,7 @@ public:
 			//float bulletStartX = player->getX() + player->getWidth() / 2.0f;
 			//float bulletStartY = player->getY() + player->getHeight() / 2.0f;
 
-			bullets.push_back(Bullet{ player->getX(), player->getY(), player->getAngle(), 0.0f });
+			bullets.push_back(Bullet{ (float) player->getX() + 36 + (36 * cos(player->getAngle())), (float)player->getY() + 19 - (19 * sin(-player->getAngle())), player->getAngle(), 0.0f});
 			lastShot = SDL_GetTicks();
 			std::cout << "Bullet fire at" << lastShot << " ms\n";
 		}
@@ -63,7 +63,7 @@ public:
 	{
 		SDL_Point center = { 5, 5 }; //needs to be changed for my character
 		for (auto& b : bullets) {
-			SDL_Rect dest = { b.x, b.y, 20, 20 };
+			SDL_Rect dest = { b.x, b.y, 13, 13 };
 			SDL_RenderCopyEx(renderer, bulletTexture, 0, &dest, b.rotation, &center, SDL_FLIP_NONE);
 		}
 	}
@@ -85,7 +85,7 @@ private:
 
 	unsigned int lastShot = 0;
 
-	const float BULLET_VELOCITY = 0.1;
+	const float BULLET_VELOCITY = 0.05;
 
 };
 

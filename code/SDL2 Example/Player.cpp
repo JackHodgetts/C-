@@ -11,7 +11,7 @@ Player::Player(SDL_Renderer* sdlRenderer) : x(100), y(100)
 
 void Player::init() 
 {
-	SDL_Surface* image = IMG_Load("./assets/player.bmp");
+	SDL_Surface* image = IMG_Load("./assets/player2.png");
 
 	if (image == nullptr) {
 		std::cout << "Could not load image. \n";
@@ -38,10 +38,10 @@ void Player::render()
 	portion.w = tileWidth;	
 	portion.h = tileHeight;
 
-	float playerWidth = 0.1f * (float)windowWidth;
-	float playerHeight = 0.13f * (float)windowHeight;
-	portion.w = (int)playerWidth;
-	portion.h = (int)playerHeight;
+	//float playerWidth = 0.1f * (float)windowWidth;
+	//float playerHeight = 0.13f * (float)windowHeight;
+	portion.w = 72;// (int)playerWidth;
+	portion.h = 50;// (int)playerHeight;
 
 
 	SDL_Point center = { portion.w / 2, portion.h / 2 };
@@ -116,7 +116,7 @@ void Player::rotateRight()
 void Player::rotateLeft() 
 {
 	angle -= 0.2f;
-	if (angle < 2 * M_PI) 
+	if (angle < 0.0f)// 2 * M_PI) 
 	{
 		angle += 2 * M_PI;
 	}
