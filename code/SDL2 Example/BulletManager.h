@@ -47,7 +47,7 @@ public:
 
 	void processInput() 
 	{
-		if (SDL_GetTicks() - lastShot > SHOOT_TIMER_MS) 
+		if (SDL_GetTicks() - lastShot > SHOOT_TIMER_MS && currentShot < maxShots) 
 		{
 			//float bulletStartX = player->getX() + player->getWidth() / 2.0f;
 			//float bulletStartY = player->getY() + player->getHeight() / 2.0f;
@@ -55,6 +55,7 @@ public:
 			bullets.push_back(Bullet{ (float) player->getX() + 36 + (36 * cos(player->getAngle())), (float)player->getY() + 19 - (19 * sin(-player->getAngle())), player->getAngle(), 0.0f});
 			lastShot = SDL_GetTicks();
 			std::cout << "Bullet fire at" << lastShot << " ms\n";
+			currentShot++;
 		}
 		
 	}
@@ -83,6 +84,7 @@ private:
 
 	int maxShots = 3;
 	int currentShot = 0;
+	int shotlife = 5;
 
 	const int SHOOT_TIMER_MS = 300;
 
