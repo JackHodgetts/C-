@@ -43,6 +43,8 @@ public:
 		auto remove = std::remove_if(bullets.begin(), bullets.end(), [](const Bullet& b) { return b.distance > 1000; });
 		bullets.erase(remove, bullets.end());
 
+
+
 	}
 
 	void processInput() 
