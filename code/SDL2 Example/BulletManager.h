@@ -81,6 +81,9 @@ private:
 
 	Player* player;
 
+	int maxShots = 3;
+	int currentShot = 0;
+
 	const int SHOOT_TIMER_MS = 300;
 
 	unsigned int lastShot = 0;
