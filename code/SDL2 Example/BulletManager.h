@@ -35,36 +35,37 @@ public:
 	{
 		for (auto& b : bullets) 
 		{
-			b.x += cos(b.rotation /* * PI / 180.0f */) * BULLET_VELOCITY;
-			b.y -= sin(-b.rotation /* * PI / 180.0f */) * BULLET_VELOCITY;
+			b.x += cos(b.rotation) * BULLET_VELOCITY;
+			b.y -= sin(-b.rotation) * BULLET_VELOCITY;
 			b.distance += BULLET_VELOCITY;
 		}
 
 		auto remove = std::remove_if(bullets.begin(), bullets.end(), [](const Bullet& b) { return b.distance > 1000; });
 		bullets.erase(remove, bullets.end());
-
-
-
 	}
 
 	void processInput() 
 	{
 		if (SDL_GetTicks() - lastShot > SHOOT_TIMER_MS && currentShot < maxShots) 
 		{
-			//float bulletStartX = player->getX() + player->getWidth() / 2.0f;
-			//float bulletStartY = player->getY() + player->getHeight() / 2.0f;
-
 			bullets.push_back(Bullet{ (float) player->getX() + 36 + (36 * cos(player->getAngle())), (float)player->getY() + 19 - (19 * sin(-player->getAngle())), player->getAngle(), 0.0f});
 			lastShot = SDL_GetTicks();
 			std::cout << "Bullet fire at" << lastShot << " ms\n";
 			currentShot++;
-		}
-		
+
+			bulletlife = 0;
+			if (bulletlife == 0) 
+			{
+				std::cout << "Bullet end\n";
+				bulletlife = 5;
+				currentShot--;
+			}
+		}		
 	}
 
 	void draw() 
 	{
-		SDL_Point center = { 5, 5 }; //needs to be changed for my character
+		SDL_Point center = { 5, 5 };
 		for (auto& b : bullets) {
 			SDL_Rect dest = { b.x, b.y, 13, 13 };
 			SDL_RenderCopyEx(renderer, bulletTexture, 0, &dest, b.rotation, &center, SDL_FLIP_NONE);
@@ -86,7 +87,7 @@ private:
 
 	int maxShots = 3;
 	int currentShot = 0;
-	int shotlife = 5;
+	int bulletlife = 5;
 
 	const int SHOOT_TIMER_MS = 300;
 

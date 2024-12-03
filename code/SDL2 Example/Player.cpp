@@ -38,10 +38,8 @@ void Player::render()
 	portion.w = tileWidth;	
 	portion.h = tileHeight;
 
-	//float playerWidth = 0.1f * (float)windowWidth;
-	//float playerHeight = 0.13f * (float)windowHeight;
-	portion.w = 72;// (int)playerWidth;
-	portion.h = 50;// (int)playerHeight;
+	portion.w = 72;
+	portion.h = 50;
 
 
 	SDL_Point center = { portion.w / 2, portion.h / 2 };
@@ -116,7 +114,7 @@ void Player::rotateRight()
 void Player::rotateLeft() 
 {
 	angle -= 0.2f;
-	if (angle < 0.0f)// 2 * M_PI) 
+	if (angle < 0.0f) 
 	{
 		angle += 2 * M_PI;
 	}

@@ -48,7 +48,7 @@ bool checkCollision(SDL_Rect portion)
 		for (int j = 0; j < mapWidth; j++)
 		{
 			int t = map[i][j];
-			if (t == 1)
+			if (t == 1 || t == 2)
 			{
 				SDL_Rect wallRect;
 				wallRect.x = j * tileWidth;
@@ -64,7 +64,6 @@ bool checkCollision(SDL_Rect portion)
 			}
 		}
 	}
-
 	return false;
 }
 

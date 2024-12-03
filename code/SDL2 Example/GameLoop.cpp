@@ -127,11 +127,6 @@ void GameLoop::update()
 	bm->update();
 }
 
-//void GameLoop::draw() 
-//{
-//	bm->draw();
-//}
-
 void GameLoop::clean()
 {
 	player->clean();
