@@ -67,6 +67,33 @@ bool checkCollision(SDL_Rect portion)
 	return false;
 }
 
+bool checkBulletCollision(SDL_Rect portion)
+{
+
+	for (int i = 0; i < mapHeight; i++)
+	{
+		for (int j = 0; j < mapWidth; j++)
+		{
+			int t = map[i][j];
+			if (t == 1 || t == 2)
+			{
+				SDL_Rect wallRect;
+				wallRect.x = j * tileWidth;
+				wallRect.y = i * tileHeight;
+				wallRect.h = tileHeight;
+				wallRect.w = tileWidth;
+
+
+				if (SDL_HasIntersection(&portion, &wallRect))
+				{
+					return true;
+				}
+			}
+		}
+	}
+	return false;
+}
+
 void TiledMap::clean()
 {
 

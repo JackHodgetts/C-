@@ -40,26 +40,29 @@ public:
 			b.distance += BULLET_VELOCITY;
 		}
 
-		auto remove = std::remove_if(bullets.begin(), bullets.end(), [](const Bullet& b) { return b.distance > 1000; });
+		auto remove = std::remove_if(bullets.begin(), bullets.end(), [this](const Bullet& b) 
+		{
+			if (b.distance > 1000) {
+				if (currentShot > 0) 
+				{
+					currentShot--;
+				}
+				return true;
+			}
+			return false;
+		});
 		bullets.erase(remove, bullets.end());
 	}
 
 	void processInput() 
 	{
+
 		if (SDL_GetTicks() - lastShot > SHOOT_TIMER_MS && currentShot < maxShots) 
 		{
 			bullets.push_back(Bullet{ (float) player->getX() + 36 + (36 * cos(player->getAngle())), (float)player->getY() + 19 - (19 * sin(-player->getAngle())), player->getAngle(), 0.0f});
 			lastShot = SDL_GetTicks();
 			std::cout << "Bullet fire at" << lastShot << " ms\n";
 			currentShot++;
-
-			bulletlife = 0;
-			if (bulletlife == 0) 
-			{
-				std::cout << "Bullet end\n";
-				bulletlife = 5;
-				currentShot--;
-			}
 		}		
 	}
 
@@ -85,15 +88,14 @@ private:
 
 	Player* player;
 
-	int maxShots = 3;
+	int maxShots = 4;
 	int currentShot = 0;
-	int bulletlife = 5;
 
 	const int SHOOT_TIMER_MS = 300;
 
 	unsigned int lastShot = 0;
 
-	const float BULLET_VELOCITY = 0.05;
+	const float BULLET_VELOCITY = 0.1;
 
 };
 

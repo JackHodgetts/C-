@@ -34,16 +34,6 @@ public:
 	float getX() const { return x; }
 	float getY() const { return y; }
 
-	/*int getWidth() const
-	{
-		return portion.w;
-	}
-
-	int getHeight() const
-	{
-		return portion.h;
-	}*/
-
 private:
 
 	int x = 0;
