@@ -42,7 +42,7 @@ public:
 
 		auto remove = std::remove_if(bullets.begin(), bullets.end(), [this](const Bullet& b) 
 		{
-			if (b.distance > 1000) {
+			if (b.distance > 750) {
 				if (currentShot > 0) 
 				{
 					currentShot--;
@@ -56,7 +56,6 @@ public:
 
 	void processInput() 
 	{
-
 		if (SDL_GetTicks() - lastShot > SHOOT_TIMER_MS && currentShot < maxShots) 
 		{
 			bullets.push_back(Bullet{ (float) player->getX() + 36 + (36 * cos(player->getAngle())), (float)player->getY() + 19 - (19 * sin(-player->getAngle())), player->getAngle(), 0.0f});
@@ -88,14 +87,14 @@ private:
 
 	Player* player;
 
-	int maxShots = 4;
+	int maxShots = 3;
 	int currentShot = 0;
 
 	const int SHOOT_TIMER_MS = 300;
 
 	unsigned int lastShot = 0;
 
-	const float BULLET_VELOCITY = 0.1;
+	const float BULLET_VELOCITY = 0.08;
 
 };
 

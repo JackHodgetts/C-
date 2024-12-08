@@ -23,8 +23,6 @@ public:
 
 	void handleInput(SDL_Scancode& keyScanCode);
 
-	//void draw();
-
 	void clean();
 
 	SDL_Renderer* getRenderer()
