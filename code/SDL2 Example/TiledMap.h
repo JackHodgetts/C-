@@ -25,6 +25,8 @@ bool checkCollision(SDL_Rect portion);
 const int tileWidth = 70;
 const int tileHeight = 70;
 
+bool checkBulletCollision(SDL_Rect dest);
+
 
 class TiledMap
 {

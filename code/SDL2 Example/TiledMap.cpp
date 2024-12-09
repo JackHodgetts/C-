@@ -86,6 +86,7 @@ bool checkBulletCollision(SDL_Rect dest)
 
 				if (SDL_HasIntersection(&dest, &wallRect))
 				{
+					std::cout << "Bullet collided with wall at: (" << wallRect.x << ", " << wallRect.y << ")\n";
 					return true;
 				}
 			}
