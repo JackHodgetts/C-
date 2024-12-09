@@ -67,7 +67,7 @@ bool checkCollision(SDL_Rect portion)
 	return false;
 }
 
-bool checkBulletCollision(SDL_Rect portion)
+bool checkBulletCollision(SDL_Rect dest)
 {
 
 	for (int i = 0; i < mapHeight; i++)
@@ -84,7 +84,7 @@ bool checkBulletCollision(SDL_Rect portion)
 				wallRect.w = tileWidth;
 
 
-				if (SDL_HasIntersection(&portion, &wallRect))
+				if (SDL_HasIntersection(&dest, &wallRect))
 				{
 					return true;
 				}

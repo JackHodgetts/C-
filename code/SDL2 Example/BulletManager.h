@@ -8,6 +8,7 @@
 #include <algorithm>
 
 #include "Player.h"
+#include "TiledMap.h"
 
 #define PI 3.141592265
 
@@ -21,6 +22,8 @@ struct Bullet
 class BulletManager
 {
 public:
+
+	int currentShot = 0;
 
 	BulletManager(SDL_Renderer * renderer, Player * player) : renderer(renderer), player(player){}
 
@@ -52,6 +55,7 @@ public:
 			return false;
 		});
 		bullets.erase(remove, bullets.end());
+	
 	}
 
 	void processInput() 
@@ -88,13 +92,13 @@ private:
 	Player* player;
 
 	int maxShots = 3;
-	int currentShot = 0;
+	//int currentShot = 0;
 
 	const int SHOOT_TIMER_MS = 300;
 
 	unsigned int lastShot = 0;
 
-	const float BULLET_VELOCITY = 0.08;
+	const float BULLET_VELOCITY = 0.05;
 
 };
 

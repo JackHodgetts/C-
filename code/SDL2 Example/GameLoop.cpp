@@ -1,4 +1,5 @@
 #include "GameLoop.h"
+#include "BulletManager.h"
 #include <sstream>
 
 int GameLoop::init() 
@@ -61,7 +62,7 @@ void GameLoop::render()
 	Health << "Health: ";
 	textRenderer->RenderText(renderer, Health.str(), 700, 10);
 	stringstream Ammo;
-	Ammo << "Ammo: ";
+	Ammo << "Ammo: " << (3 - bm->currentShot);
 	textRenderer->RenderText(renderer, Ammo.str(), 700, 50);
 
 	SDL_RenderPresent(renderer);
