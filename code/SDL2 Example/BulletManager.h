@@ -42,14 +42,14 @@ public:
 			b.y -= sin(-b.rotation) * BULLET_VELOCITY;
 			b.distance += BULLET_VELOCITY;
 
-			// Create an SDL_Rect for the bullet
+			
 			SDL_Rect bulletRect = { (int)b.x, (int)b.y, 13, 13 };
 
-			// Check for collision
+			
 			if (checkBulletCollision(bulletRect))
 			{
-				// Remove bullet if collision occurs
-				b.distance = 751; // Mark for removal
+				
+				b.distance = 751;
 
 			}
 

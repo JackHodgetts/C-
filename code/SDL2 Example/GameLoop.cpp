@@ -4,7 +4,7 @@
 
 int GameLoop::init() 
 {
-	if (SDL_Init(SDL_INIT_EVERYTHING) != 0) 
+	if (SDL_Init(SDL_INIT_EVERYTHING) != 0) // Game Loop initalize - 284ms,
 	{
 		std::cout << "could not initalize SDL.\n";
 		std::cout << SDL_GetError() << "\n";
@@ -51,7 +51,7 @@ int GameLoop::init()
 	return 0;
 }
 
-void GameLoop::render()
+void GameLoop::render() //Game Loop Render - 41ms
 {
 	SDL_RenderClear(renderer);
 	tiledMap->render();
@@ -68,7 +68,7 @@ void GameLoop::render()
 	SDL_RenderPresent(renderer);
 }
 
-void GameLoop::handleInput(SDL_Scancode& keyScanCode)
+void GameLoop::handleInput(SDL_Scancode& keyScanCode) 
 {
 	switch (keyScanCode) {
 	case SDL_SCANCODE_UP:
@@ -102,7 +102,7 @@ void GameLoop::handleInput(SDL_Scancode& keyScanCode)
 
 }
 
-bool GameLoop::keepAlive()
+bool GameLoop::keepAlive() //Game Loop keep alive - 5ms
 {
 	SDL_Event evt;
 

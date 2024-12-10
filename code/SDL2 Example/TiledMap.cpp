@@ -7,7 +7,7 @@ TiledMap::TiledMap(SDL_Renderer* sdlRenderer, std::string tileMapfilename)
 	filename = tileMapfilename;
 }
 
-int TiledMap::init()
+int TiledMap::init() //Tiledmap init - 7ms
 {
 	SDL_Surface* image = IMG_Load(filename.c_str());
 	texture = SDL_CreateTextureFromSurface(renderer, image);

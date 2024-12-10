@@ -9,9 +9,9 @@ Player::Player(SDL_Renderer* sdlRenderer) : x(100), y(100)
 
 }
 
-void Player::init() 
+void Player::init() //Player initalize - 7ms
 {
-	SDL_Surface* image = IMG_Load("./assets/player2.png");
+	SDL_Surface* image = IMG_Load("./assets/player2.png"); 
 
 	if (image == nullptr) {
 		std::cout << "Could not load image. \n";
@@ -31,7 +31,7 @@ void Player::init()
 
 }
 
-void Player::render() 
+void Player::render() //Player render - 1ms
 {
 	portion.x = x;
 	portion.y = y;
