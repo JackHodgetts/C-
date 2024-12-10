@@ -21,19 +21,22 @@ Instructions to build on Windows platforms:
 2) Select Release configuration, and x64 Architecture;
 3) Compile and run the project.
 
+## Controls
+* Up Arrow - Move Forward
+* Down Arrow - Move Backwards
+* Right Arrow - Rotate Right
+* Left Arrow - Rotate Left
+* Spacebar - Shoot
+
+## Images
+![GameImage](https://github.com/user-attachments/assets/8e1524b5-bdd0-4891-bb7a-f5b0f1cb0320)
+
 ## TODO
 
-* Rotation
-* Tile mapping
-* Collision
-* Shooting
-* Breaking Blocks
 * Health
-* Ammo
-* Power-ups (Speed boost, Maybe stronger bullets)
 * A* pathfinding for tanks;
-* Weapon sound effects;
-* More TBA
+* Powerups (Speed boost or Recover Health)
+* TBA
 
 ## Contact
 
