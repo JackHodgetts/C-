@@ -70,6 +70,10 @@ void GameLoop::render() //Game Loop Render - 41ms
 	Ammo << "Ammo: " << (3 - bm->currentShot);
 	textRenderer->RenderText(renderer, Ammo.str(), 700, 50);
 
+	stringstream Score;
+	Score << "Score: ";
+	textRenderer->RenderText(renderer, Score.str(), 700, 90);
+
 	SDL_RenderPresent(renderer);
 }
 
