@@ -1,5 +1,6 @@
 #include "GameLoop.h"
 #include "BulletManager.h"
+#include "HealthBar.h"
 #include <sstream>
 
 int GameLoop::init() 
@@ -22,19 +23,15 @@ int GameLoop::init()
 	}
 
 	renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
-	SDL_SetRenderDrawColor(renderer, 84, 84, 84, 255);
-	SDL_RenderClear(renderer);
-
-	SDL_RenderPresent(renderer);
-
-	if (renderer == nullptr) 
-	{
-		std::cout << "Error creating renderer:" << SDL_GetError() << std::endl;
-		std::cout << SDL_GetError() << "\n";
-			
+	if (renderer == nullptr) {
+		std::cerr << "Error creating renderer: " << SDL_GetError() << "\n";
 		return -1;
-		
 	}
+
+	// Ensure the render color is set to grey before clearing the screen
+	SDL_SetRenderDrawColor(renderer, 84, 84, 84, 255);  // Set grey background color
+	SDL_RenderClear(renderer);  // Clear screen with grey color
+	SDL_RenderPresent(renderer); // Present the screen
 
 	player = new Player(renderer);
 
@@ -45,6 +42,8 @@ int GameLoop::init()
 	tiledMap = std::unique_ptr<TiledMap>(new TiledMap(renderer, "assets/TileMap.png"));
 	tiledMap->init();
 
+	healthBar = new HealthBar(renderer, 100, 200); // Example: max HP 100, width 200 pixels
+
 	bm = new BulletManager(this->renderer, this->player);
 	bm->init();
 
@@ -53,6 +52,7 @@ int GameLoop::init()
 
 void GameLoop::render() //Game Loop Render - 41ms
 {
+	SDL_SetRenderDrawColor(renderer, 84, 84, 84, 255);
 	SDL_RenderClear(renderer);
 	tiledMap->render();
 	player->render();
@@ -61,6 +61,11 @@ void GameLoop::render() //Game Loop Render - 41ms
 	stringstream Health;
 	Health << "Health: ";
 	textRenderer->RenderText(renderer, Health.str(), 700, 10);
+
+	if (healthBar) {
+		healthBar->draw(800, 18);
+	}
+
 	stringstream Ammo;
 	Ammo << "Ammo: " << (3 - bm->currentShot);
 	textRenderer->RenderText(renderer, Ammo.str(), 700, 50);
@@ -93,6 +98,11 @@ void GameLoop::handleInput(SDL_Scancode& keyScanCode)
 
 		std::cout << "Spacebar was pressed\n";
 		bm->processInput();
+		break;
+
+	case SDL_SCANCODE_P:
+		std::cout << "P key pressed: Decreasing health\n";
+		healthBar->setHp(healthBar->getHp() - 10); // Decrease health by 10
 		break;
 
 	default: 
@@ -132,8 +142,11 @@ void GameLoop::clean()
 {
 	player->clean();
 	tiledMap->clean();
-	bm->clean();
 
+	delete healthBar; // Free memory
+	healthBar = nullptr;
+
+	bm->clean();
 	delete player;
 
 	SDL_DestroyWindow(window);

@@ -6,6 +6,7 @@
 #include "TiledMap.h"
 #include "TextRenderer.h"
 #include "BulletManager.h"
+#include "HealthBar.h"
 
 const int screenWeight = 1200;
 const int screenHeight = 800;
@@ -38,6 +39,7 @@ private:
 	TextRenderer* textRenderer;
 
 	BulletManager* bm;
+	HealthBar* healthBar;
 
 	std::unique_ptr<TiledMap> tiledMap;
 
