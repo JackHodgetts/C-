@@ -1,7 +1,7 @@
 #include "TiledMap.h"
 #include "Player.h"
 
-TiledMap::TiledMap(SDL_Renderer* sdlRenderer, std::string tileMapfilename)
+TiledMap::TiledMap(SDL_Renderer* sdlRenderer, std::string tileMapfilename): renderer(sdlRenderer), filename(tileMapfilename)
 {
 	renderer = sdlRenderer;
 	filename = tileMapfilename;
@@ -10,8 +10,18 @@ TiledMap::TiledMap(SDL_Renderer* sdlRenderer, std::string tileMapfilename)
 int TiledMap::init() //Tiledmap init - 7ms
 {
 	SDL_Surface* image = IMG_Load(filename.c_str());
+	if (!image) {
+		std::cerr << "Failed to load tileset: " << IMG_GetError() << std::endl;
+		return -1;
+	}
 	texture = SDL_CreateTextureFromSurface(renderer, image);
 	SDL_FreeSurface(image);
+
+	// Load the tilemap data from the file
+	if (!loadTileMapFromFile()) {
+		return -1;
+	}
+
 	return 0;
 
 }
@@ -40,25 +50,35 @@ void TiledMap::render()
 	}
 }
 
-bool checkCollision(SDL_Rect portion)
-{
 
-	for (int i = 0; i < mapHeight; i++)
-	{
-		for (int j = 0; j < mapWidth; j++)
-		{
+bool TiledMap::loadTileMapFromFile() {
+	std::ifstream file("./assets/level1.txt");
+	if (!file.is_open()) {
+		std::cerr << "Failed to open tilemap file: level1.txt" << std::endl;
+		return false;
+	}
+
+	for (int i = 0; i < mapHeight; ++i) {
+		for (int j = 0; j < mapWidth; ++j) {
+			if (!(file >> map[i][j])) {
+				std::cerr << "Invalid map data in file." << std::endl;
+				return false;
+			}
+		}
+	}
+
+	file.close();
+	return true;
+}
+
+
+bool checkCollision(SDL_Rect portion) {
+	for (int i = 0; i < mapHeight; i++) {
+		for (int j = 0; j < mapWidth; j++) {
 			int t = map[i][j];
-			if (t == 1 || t == 2)
-			{
-				SDL_Rect wallRect;
-				wallRect.x = j * tileWidth;
-				wallRect.y = i * tileHeight;
-				wallRect.h = tileHeight;
-				wallRect.w = tileWidth;
-
-
-				if (SDL_HasIntersection(&portion, &wallRect)) 
-				{
+			if (t == 1 || t == 2) { // Collidable tiles
+				SDL_Rect wallRect = { j * tileWidth, i * tileHeight, tileWidth, tileHeight };
+				if (SDL_HasIntersection(&portion, &wallRect)) {
 					return true;
 				}
 			}
@@ -67,25 +87,13 @@ bool checkCollision(SDL_Rect portion)
 	return false;
 }
 
-bool checkBulletCollision(SDL_Rect dest)
-{
-
-	for (int i = 0; i < mapHeight; i++)
-	{
-		for (int j = 0; j < mapWidth; j++)
-		{
+bool checkBulletCollision(SDL_Rect dest) {
+	for (int i = 0; i < mapHeight; i++) {
+		for (int j = 0; j < mapWidth; j++) {
 			int t = map[i][j];
-			if (t == 1 || t == 2)
-			{
-				SDL_Rect wallRect;
-				wallRect.x = j * tileWidth;
-				wallRect.y = i * tileHeight;
-				wallRect.h = tileHeight;
-				wallRect.w = tileWidth;
-
-
-				if (SDL_HasIntersection(&dest, &wallRect))
-				{
+			if (t == 1 || t == 2) { // Collidable tiles
+				SDL_Rect wallRect = { j * tileWidth, i * tileHeight, tileWidth, tileHeight };
+				if (SDL_HasIntersection(&dest, &wallRect)) {
 					std::cout << "Bullet collided with wall at: (" << wallRect.x << ", " << wallRect.y << ")\n";
 					return true;
 				}
@@ -97,5 +105,9 @@ bool checkBulletCollision(SDL_Rect dest)
 
 void TiledMap::clean()
 {
-
+	if (texture) 
+	{
+		SDL_DestroyTexture(texture);
+		texture = nullptr;
+	}
 }
