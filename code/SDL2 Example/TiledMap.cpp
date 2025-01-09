@@ -1,5 +1,6 @@
 #include "TiledMap.h"
 #include "Player.h"
+#include "Map.h"
 
 TiledMap::TiledMap(SDL_Renderer* sdlRenderer, std::string tileMapfilename): renderer(sdlRenderer), filename(tileMapfilename)
 {

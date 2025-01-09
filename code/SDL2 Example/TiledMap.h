@@ -13,9 +13,9 @@ bool checkCollision(SDL_Rect portion);
 const int tileWidth = 70;
 const int tileHeight = 70;
 
-extern const int mapWidth;
-extern const int mapHeight;
-extern int map[10][10];
+//extern const int mapWidth;
+//extern const int mapHeight;
+//extern int map[10][10];
 
 bool checkBulletCollision(SDL_Rect dest);
 

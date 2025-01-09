@@ -1,7 +1,8 @@
-#include "TiledMap.h"
+#include "Map.h"
 
 const int mapWidth = 10;
 const int mapHeight = 10;
+
 int map[10][10] = {
     {1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
     {1, 0, 0, 0, 0, 0, 0, 0, 0, 1},

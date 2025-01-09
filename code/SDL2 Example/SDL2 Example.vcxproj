@@ -156,6 +156,7 @@
     <ClInclude Include="EnemyManager.h" />
     <ClInclude Include="GameLoop.h" />
     <ClInclude Include="HealthBar.h" />
+    <ClInclude Include="Map.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="TextRenderer.h" />
     <ClInclude Include="TiledMap.h" />
