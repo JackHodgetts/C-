@@ -4,11 +4,11 @@
 #include "GameLoop.h"
 
 
-int main() 
+int main()
 {
 	GameLoop gameLoop = GameLoop();
 
-	if (gameLoop.init() < 0) 
+	if (gameLoop.init() < 0)
 	{
 		return 1;
 	}
