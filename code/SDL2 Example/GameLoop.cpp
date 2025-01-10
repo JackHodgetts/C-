@@ -37,6 +37,10 @@ int GameLoop::init()
 
 	player->init();
 
+	enemy = new Enemy(renderer);
+
+	enemy->init();
+
 	textRenderer = new TextRenderer("assets/OpenSans-Regular.ttf", 28);
 
 	tiledMap = std::unique_ptr<TiledMap>(new TiledMap(renderer, "assets/TileMap.png"));
@@ -56,6 +60,7 @@ void GameLoop::render() //Game Loop Render - 41ms
 	SDL_RenderClear(renderer);
 	tiledMap->render();
 	player->render();
+	enemy->render();
 	bm->draw();
 	
 	stringstream Health;
@@ -140,11 +145,13 @@ bool GameLoop::keepAlive() //Game Loop keep alive - 5ms
 void GameLoop::update() 
 {
 	bm->update();
+	enemy->update(*player, *tiledMap);
 }
 
 void GameLoop::clean()
 {
 	player->clean();
+	enemy->clean();
 	tiledMap->clean();
 
 	delete healthBar; // Free memory

@@ -7,6 +7,7 @@
 #include "TextRenderer.h"
 #include "BulletManager.h"
 #include "HealthBar.h"
+#include "Enemy.h"
 
 const int screenWeight = 1200;
 const int screenHeight = 800;
@@ -44,5 +45,6 @@ private:
 	std::unique_ptr<TiledMap> tiledMap;
 
 	Player* player;
+	Enemy* enemy;
 };
 
