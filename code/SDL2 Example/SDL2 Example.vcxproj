@@ -71,8 +71,8 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(ProjectDir)externals\SDL2\include;C:\Users\S23153521\source\repos\SDL2 Example\SDL2 Example\SDL2\include;$(ProjectDir)externals\SDL2_image\include;C:\Users\S23153521\source\repos\SDL2 Example\SDL2 Example\SDL2_image\include;$(ProjectDir)externals\SDL2_ttf\include;C:\Users\S23153521\source\repos\SDL2 Example\SDL2 Example\SDL2_ttf\include;$(IncludePath)</IncludePath>
-    <LibraryPath>$(ProjectDir)externals\SDL2\lib\x64;$(ProjectDir)SDL2\lib\x64;$(ProjectDir)externals\SDL2_image\lib\x64;$(ProjectDir)SDL2_image\lib\x64;$(ProjectDir)externals\SDL2_ttf\lib\x64;$(ProjectDir)SDL2_ttf\lib\x64;$(LibraryPath)</LibraryPath>
+    <IncludePath>$(ProjectDir)externals\SDL2\include;C:\Users\S23153521\source\repos\SDL2 Example\SDL2 Example\SDL2\include;$(ProjectDir)externals\SDL2_image\include;C:\Users\S23153521\source\repos\SDL2 Example\SDL2 Example\SDL2_image\include;$(ProjectDir)externals\SDL2_ttf\include;C:\Users\S23153521\source\repos\SDL2 Example\SDL2 Example\SDL2_ttf\include;$(ProjectDir)externals\SDL2_mixer\include;C:\Users\S23153521\source\repos\SDL2 Example\SDL2 Example\SDL2_mixer\include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(ProjectDir)externals\SDL2\lib\x64;$(ProjectDir)SDL2\lib\x64;$(ProjectDir)externals\SDL2_image\lib\x64;$(ProjectDir)SDL2_image\lib\x64;$(ProjectDir)externals\SDL2_ttf\lib\x64;$(ProjectDir)SDL2_ttf\lib\x64;$(ProjectDir)externals\SDL2_mixer\lib\x64;$(ProjectDir)SDL2_mixer\lib\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <IncludePath>$(ProjectDir)externals\SDL2\include;C:\Users\S23153521\source\repos\SDL2 Example\SDL2 Example\SDL2\include;$(IncludePath)</IncludePath>
