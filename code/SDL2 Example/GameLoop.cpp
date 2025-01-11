@@ -145,7 +145,6 @@ bool GameLoop::keepAlive() //Game Loop keep alive - 5ms
 void GameLoop::update() 
 {
 	bm->update();
-	enemy->update(*player, *tiledMap);
 }
 
 void GameLoop::clean()

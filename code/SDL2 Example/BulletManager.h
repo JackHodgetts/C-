@@ -9,6 +9,7 @@
 
 #include "Player.h"
 #include "TiledMap.h"
+#include "Enemy.h"
 
 #define PI 3.141592265
 
@@ -51,6 +52,13 @@ public:
 				
 				b.distance = 751;
 
+			}
+
+			SDL_Rect enemyRect = { 500, 450, 72, 50 };
+
+			if (check_BulletCollison(bulletRect, enemyRect))
+			{
+				b.distance = 751;
 			}
 
 		}

@@ -1,11 +1,14 @@
 #include "Player.h"
 #include "TiledMap.h"
+#include "Enemy.h"
+#include "HealthBar.h"
 
 Player::Player(SDL_Renderer* sdlRenderer) : x(100), y(100)
 {
 	renderer = sdlRenderer;
 	windowWidth = 800;
 	windowHeight = 600;
+
 
 }
 
@@ -56,6 +59,8 @@ void Player::update()
 
 void Player::moveForward() 
 {
+	bool collided = false;
+
 	int newX = x + (int)(moveSpeed * cos(angle));
 	int newY = y + (int)(moveSpeed * sin(angle));
 
@@ -76,10 +81,28 @@ void Player::moveForward()
 		y -= (int)(moveSpeed * sin(angle));
 		portion.y = y;
 	}
+
+	SDL_Rect playerRect = { portion.x, portion.y, portion.w, portion.h };
+	SDL_Rect enemyRect = { 500, 450, 72, 50 };  // Sample enemy position, replace with actual enemy data
+
+	if (checkPlayerCollision(playerRect, enemyRect)) {
+		collided = true;
+		// Collision detected, do something (like stop movement, etc.)
+		x -= (int)(moveSpeed * cos(angle));
+		portion.x = x;
+
+		y -= (int)(moveSpeed * sin(angle));
+		portion.y = y;
+
+		//healthBar->setHp(healthBar->getHp() - 10);
+	}
 }
 
 void Player::moveBackward() 
 {
+
+	bool collided = false;
+
 	int newX = x - (int)(moveSpeed * cos(angle));
 	int newY = y - (int)(moveSpeed * sin(angle));
 
@@ -100,6 +123,20 @@ void Player::moveBackward()
 		y += (int)(moveSpeed * sin(angle));
 		portion.y = y;
 	}
+
+	SDL_Rect playerRect = { portion.x, portion.y, portion.w, portion.h };
+	SDL_Rect enemyRect = { 500, 450, 72, 50 };  // Sample enemy position, replace with actual enemy data
+
+	if (checkPlayerCollision(playerRect, enemyRect)) {
+		collided = true;
+		// Collision detected, do something (like stop movement, etc.)
+		x += (int)(moveSpeed * cos(angle));
+		portion.x = x;
+
+		y += (int)(moveSpeed * sin(angle));
+		portion.y = y;
+	}
+
 }
 
 void Player::rotateRight() 

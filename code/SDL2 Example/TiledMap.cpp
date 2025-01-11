@@ -104,27 +104,6 @@ bool checkBulletCollision(SDL_Rect dest) {
 	return false;
 }
 
-bool TiledMap::isWalkable(float x, float y) const {
-	int tileX = static_cast<int>(x / tileWidth);
-	int tileY = static_cast<int>(y / tileHeight);
-
-	std::cout << "Checking tile (" << tileX << ", " << tileY << ") for position (" << x << ", " << y << ")\n";
-
-	if (tileX < 0 || tileX >= mapWidth || tileY < 0 || tileY >= mapHeight) {
-		std::cout << "Out of bounds! Tile (" << tileX << ", " << tileY << ") is out of bounds.\n";
-		return false;
-	}
-
-	std::cout << "Tile value: " << map[tileY][tileX] << "\n";
-
-	bool walkable = map[tileY][tileX] == 0;
-	if (!walkable) {
-		std::cout << "Tile (" << tileX << ", " << tileY << ") is not walkable.\n";
-	}
-
-	return walkable;
-}
-
 void TiledMap::clean()
 {
 	if (texture) 

@@ -31,7 +31,7 @@ public:
 
 	int getWidth() const { return mapWidth; }
 	int getHeight() const { return mapHeight; }
-	bool isWalkable(float x, float y) const;
+
 
 private:
 

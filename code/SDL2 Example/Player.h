@@ -4,6 +4,7 @@
 #include <SDL_image.h>
 #include <iostream>
 #include <cmath>
+#include "Enemy.h" 
 
 
 class Player
@@ -11,7 +12,6 @@ class Player
 public:
 	
 	Player(SDL_Renderer* sdlRenderer);
-
 
 	void init();
 	void render();
@@ -48,5 +48,6 @@ private:
 	SDL_Rect portion;
 	SDL_Renderer* renderer;
 	SDL_Texture* texture;
+	//HealthBar* healthBar;
 };
 
