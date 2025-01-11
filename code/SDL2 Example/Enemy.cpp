@@ -97,10 +97,6 @@ bool check_BulletCollison(SDL_Rect bulletRect, SDL_Rect enemyRect)
         return false;
     }
 
-    // Debug output
-    std::cout << "Bullet: (" << bulletRect.x << ", " << bulletRect.y << "), "
-        << "Enemy: (" << enemyRect.x << ", " << enemyRect.y << ")" << std::endl;
-
     if (SDL_HasIntersection(&bulletRect, &enemyRect)) {
         std::cout << "bullet collided with enemy!" << std::endl;
         return true;

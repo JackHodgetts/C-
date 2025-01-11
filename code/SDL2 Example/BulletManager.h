@@ -52,7 +52,6 @@ public:
 			b.y -= sin(-b.rotation) * BULLET_VELOCITY;
 			b.distance += BULLET_VELOCITY;
 
-			std::cout << "Bullet position: (" << b.x << ", " << b.y << ")\n";
 			SDL_Rect bulletRect = { (int)b.x, (int)b.y, 13, 13 };
 
 			if (checkBulletCollision(bulletRect)) {
