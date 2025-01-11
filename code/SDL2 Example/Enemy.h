@@ -3,6 +3,8 @@
 #include "AStarSearch.h"
 #include "Player.h"
 #include "TiledMap.h"
+#include <SDL.h>
+#include <SDL_image.h>
 #include <vector>
 
 bool checkPlayerCollision(SDL_Rect playerRect, SDL_Rect enemyRect);
@@ -16,6 +18,8 @@ public:
     void init();
     void render();
     void clean();
+
+    void setPosition(float newX, float newY);
 
     float getX() const { return x; }
     float getY() const { return y; }

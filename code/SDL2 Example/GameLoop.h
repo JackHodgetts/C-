@@ -8,6 +8,7 @@
 #include "BulletManager.h"
 #include "HealthBar.h"
 #include "Enemy.h"
+#include "EnemyManager.h"
 
 const int screenWeight = 1200;
 const int screenHeight = 800;
@@ -34,6 +35,9 @@ public:
 
 private:
 
+	int remainingTime;
+	Uint32 lastUpdateTime;
+
 	SDL_Window* window;
 	SDL_Surface* screenSurface;
 	SDL_Renderer* renderer;
@@ -46,5 +50,6 @@ private:
 
 	Player* player;
 	Enemy* enemy;
+	EnemyManager* enemyManager;
 };
 

@@ -2,6 +2,7 @@
 #include <iostream>
 
 
+
 Enemy::Enemy(SDL_Renderer* sdlRenderer) : x(500), y(450)
 {
     renderer = sdlRenderer;
@@ -43,6 +44,11 @@ void Enemy::init()
 void Enemy::render()
 {
 
+    if (texture == nullptr) {
+        std::cerr << "Enemy texture is nullptr!" << std::endl;
+        return;
+    }
+
     portion.x = x;
     portion.y = y;
     portion.w = tileWidth;
@@ -57,13 +63,19 @@ void Enemy::render()
 }
 
 
-void Enemy::clean() 
-{
-    SDL_DestroyTexture(texture);
+
+void Enemy::setPosition(float newX, float newY) {
+    x = newX;
+    y = newY;
 }
 
 SDL_Rect Enemy::getRect() const
 {
+
+    if (x < 0 || y < 0) {
+        std::cerr << "Invalid Enemy position!" << std::endl;
+    }
+
     SDL_Rect enemyRect = { (int)x, (int)y, 72, 50 }; // Adjust the width/height as needed
     return enemyRect;
 }
@@ -80,9 +92,27 @@ bool checkPlayerCollision(SDL_Rect playerRect, SDL_Rect enemyRect)
 
 bool check_BulletCollison(SDL_Rect bulletRect, SDL_Rect enemyRect)
 {
+    if (&bulletRect == nullptr || &enemyRect == nullptr) {
+        std::cerr << "Null pointer passed to collision check!" << std::endl;
+        return false;
+    }
+
+    // Debug output
+    std::cout << "Bullet: (" << bulletRect.x << ", " << bulletRect.y << "), "
+        << "Enemy: (" << enemyRect.x << ", " << enemyRect.y << ")" << std::endl;
+
     if (SDL_HasIntersection(&bulletRect, &enemyRect)) {
         std::cout << "bullet collided with enemy!" << std::endl;
         return true;
     }
     return false;
+}
+
+
+void Enemy::clean()
+{
+    if (texture != nullptr) {
+        SDL_DestroyTexture(texture);
+        texture = nullptr; // Set the texture to nullptr after destroying it
+    }
 }

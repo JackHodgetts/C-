@@ -5,13 +5,16 @@
 #include <iostream>
 #include <cmath>
 #include "Enemy.h" 
+#include "EnemyManager.h"
 
+
+class EnemyManager;
 
 class Player
 {
 public:
 	
-	Player(SDL_Renderer* sdlRenderer);
+	Player(SDL_Renderer* sdlRenderer, EnemyManager* enemyManager);
 
 	void init();
 	void render();
@@ -48,6 +51,7 @@ private:
 	SDL_Rect portion;
 	SDL_Renderer* renderer;
 	SDL_Texture* texture;
+	EnemyManager* enemyManager;
 	//HealthBar* healthBar;
 };
 

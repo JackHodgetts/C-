@@ -33,13 +33,18 @@ int GameLoop::init()
 	SDL_RenderClear(renderer);  // Clear screen with grey color
 	SDL_RenderPresent(renderer); // Present the screen
 
-	player = new Player(renderer);
+	enemyManager = new EnemyManager(renderer);
+
+	// Spawn multiple enemies at different positions
+	enemyManager->spawnEnemy(100, 200);
+	enemyManager->spawnEnemy(400, 350);
+	enemyManager->spawnEnemy(100, 500);
+	enemyManager->spawnEnemy(400, 200);
+
+	player = new Player(renderer, enemyManager);
 
 	player->init();
 
-	enemy = new Enemy(renderer);
-
-	enemy->init();
 
 	textRenderer = new TextRenderer("assets/OpenSans-Regular.ttf", 28);
 
@@ -48,8 +53,12 @@ int GameLoop::init()
 
 	healthBar = new HealthBar(renderer, 100, 200); // Example: max HP 100, width 200 pixels
 
-	bm = new BulletManager(this->renderer, this->player);
+	bm = new BulletManager(this->renderer, this->player, this->enemyManager);
 	bm->init();
+
+
+	remainingTime = 60;
+	lastUpdateTime = SDL_GetTicks();
 
 	return 0;
 }
@@ -60,7 +69,7 @@ void GameLoop::render() //Game Loop Render - 41ms
 	SDL_RenderClear(renderer);
 	tiledMap->render();
 	player->render();
-	enemy->render();
+	enemyManager->render();
 	bm->draw();
 	
 	stringstream Health;
@@ -76,8 +85,12 @@ void GameLoop::render() //Game Loop Render - 41ms
 	textRenderer->RenderText(renderer, Ammo.str(), 700, 50);
 
 	stringstream Score;
-	Score << "Score: ";
+	Score << "Score: "<< bm->currentScore;
 	textRenderer->RenderText(renderer, Score.str(), 700, 90);
+
+	stringstream Timer;
+	Timer << "Time: " << remainingTime;
+	textRenderer->RenderText(renderer, Timer.str(), 700, 130);
 
 	SDL_RenderPresent(renderer);
 }
@@ -144,13 +157,26 @@ bool GameLoop::keepAlive() //Game Loop keep alive - 5ms
 
 void GameLoop::update() 
 {
+	Uint32 currentTime = SDL_GetTicks();
+	if (currentTime - lastUpdateTime >= 1000) 
+	{
+		remainingTime--; 
+		lastUpdateTime = currentTime; 
+	}
+
+	if (remainingTime < 0) remainingTime = 0; 
+
 	bm->update();
 }
 
 void GameLoop::clean()
 {
 	player->clean();
-	enemy->clean();
+	
+	enemyManager->clean();
+	delete enemyManager;
+	enemyManager = nullptr;
+
 	tiledMap->clean();
 
 	delete healthBar; // Free memory

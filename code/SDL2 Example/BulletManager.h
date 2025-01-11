@@ -10,6 +10,7 @@
 #include "Player.h"
 #include "TiledMap.h"
 #include "Enemy.h"
+#include "EnemyManager.h"
 
 #define PI 3.141592265
 
@@ -25,8 +26,17 @@ class BulletManager
 public:
 
 	int currentShot = 0;
+	int currentScore = 0;
 
-	BulletManager(SDL_Renderer * renderer, Player * player) : renderer(renderer), player(player){}
+	BulletManager(SDL_Renderer* renderer, Player* player, EnemyManager* enemyManager): renderer(renderer), player(player), enemyManager(enemyManager)
+	{
+		if (player == nullptr) {
+			std::cerr << "Player is nullptr in BulletManager constructor!" << std::endl;
+		}
+		if (enemyManager == nullptr) {
+			std::cerr << "EnemyManager is nullptr in BulletManager constructor!" << std::endl;
+		}
+	}
 
 	void init() 
 	{
@@ -37,56 +47,67 @@ public:
 
 	void update() 
 	{
-		for (auto& b : bullets) 
-		{
+		for (auto& b : bullets) {
 			b.x += cos(b.rotation) * BULLET_VELOCITY;
 			b.y -= sin(-b.rotation) * BULLET_VELOCITY;
 			b.distance += BULLET_VELOCITY;
 
-			
+			std::cout << "Bullet position: (" << b.x << ", " << b.y << ")\n";
 			SDL_Rect bulletRect = { (int)b.x, (int)b.y, 13, 13 };
 
-			
-			if (checkBulletCollision(bulletRect))
-			{
-				
-				b.distance = 751;
-
-			}
-
-			SDL_Rect enemyRect = { 500, 450, 72, 50 };
-
-			if (check_BulletCollison(bulletRect, enemyRect))
-			{
+			if (checkBulletCollision(bulletRect)) {
 				b.distance = 751;
 			}
 
+			// Ensure enemyManager is valid before using it
+			if (enemyManager != nullptr) {
+				for (auto& enemy : enemyManager->getEnemies()) {
+					SDL_Rect enemyRect = enemy.getRect();
+					if (check_BulletCollison(bulletRect, enemyRect)) {
+						// Enemy is hit by the bullet, destroy it
+						enemyManager->destroyEnemy(&enemy); // Assuming a function that destroys the enemy
+						currentScore++;
+						b.distance = 751; // Remove the bullet after collision
+						std::cout << "Hit\n";
+						break;  // Stop checking once the bullet hits an enemy
+					}
+				}
+			}
 		}
 
-		auto remove = std::remove_if(bullets.begin(), bullets.end(), [this](const Bullet& b) 
-		{
+		// Remove bullets that are out of range
+		auto remove = std::remove_if(bullets.begin(), bullets.end(), [this](const Bullet& b) {
 			if (b.distance > 750) {
-				if (currentShot > 0) 
-				{
+				if (currentShot > 0) {
 					currentShot--;
 				}
 				return true;
 			}
 			return false;
-		});
+			});
 		bullets.erase(remove, bullets.end());
 	
 	}
 
 	void processInput() 
 	{
-		if (SDL_GetTicks() - lastShot > SHOOT_TIMER_MS && currentShot < maxShots) 
-		{
-			bullets.push_back(Bullet{ (float) player->getX() + 36 + (36 * cos(player->getAngle())), (float)player->getY() + 19 - (19 * sin(-player->getAngle())), player->getAngle(), 0.0f});
-			lastShot = SDL_GetTicks();
-			std::cout << "Bullet fire at" << lastShot << " ms\n";
-			currentShot++;
-		}		
+		if (SDL_GetTicks() - lastShot > SHOOT_TIMER_MS && currentShot < maxShots) {
+			if (player != nullptr) {  // Ensure player is valid
+				bullets.push_back(Bullet{
+					(float)player->getX() + 36 + (36 * cos(player->getAngle())),
+					(float)player->getY() + 19 - (19 * sin(-player->getAngle())),
+					player->getAngle(),
+					0.0f
+				});
+
+				lastShot = SDL_GetTicks();
+				std::cout << "Bullet fire at " << lastShot << " ms\n";
+				currentShot++;
+			}
+			else {
+				std::cerr << "Player is nullptr when firing bullet!" << std::endl;
+			}
+		}
 	}
 
 	void draw() 
@@ -110,9 +131,11 @@ private:
 	vector<Bullet> bullets;
 
 	Player* player;
+	EnemyManager* enemyManager;
 
 	int maxShots = 3;
 	//int currentShot = 0;
+
 
 	const int SHOOT_TIMER_MS = 300;
 

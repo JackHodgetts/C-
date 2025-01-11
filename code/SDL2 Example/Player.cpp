@@ -2,14 +2,14 @@
 #include "TiledMap.h"
 #include "Enemy.h"
 #include "HealthBar.h"
+#include "EnemyManager.h"
 
-Player::Player(SDL_Renderer* sdlRenderer) : x(100), y(100)
+Player::Player(SDL_Renderer* sdlRenderer, EnemyManager* enemyManager)
+	: x(100), y(100), renderer(sdlRenderer), enemyManager(enemyManager)
 {
 	renderer = sdlRenderer;
 	windowWidth = 800;
 	windowHeight = 600;
-
-
 }
 
 void Player::init() //Player initalize - 7ms
@@ -30,6 +30,7 @@ void Player::init() //Player initalize - 7ms
 	{
 		std::cout << "Failed to create texture: " << SDL_GetError() << std::endl;
 	}
+
 
 
 }
@@ -57,86 +58,62 @@ void Player::update()
 
 //Testing
 
-void Player::moveForward() 
+void Player::moveForward()
 {
-	bool collided = false;
-
 	int newX = x + (int)(moveSpeed * cos(angle));
 	int newY = y + (int)(moveSpeed * sin(angle));
 
+	SDL_Rect playerRect = { newX, newY, portion.w, portion.h };
+
+	// Check tilemap collision first
+	if (checkCollision(playerRect))
+	{
+		std::cout << "Tilemap collision detected! Cannot move forward.\n";
+		return; // Prevent further checks if tilemap collision occurs
+	}
+
+	// Check enemy collision after tilemap collision is cleared
+	for (const Enemy& enemy : enemyManager->getEnemies()) {
+		if (checkPlayerCollision(playerRect, enemy.getRect())) {
+			std::cout << "Enemy collision detected! Cannot move forward.\n";
+			return; // Prevent further movement if enemy collision occurs
+		}
+	}
+
+	// No collisions, update position
 	x = newX;
-	portion.x = x; 
-
-	if (checkCollision(portion))
-	{
-		x -= (int)(moveSpeed * cos(angle));
-		portion.x = x;
-	}
-
 	y = newY;
-	portion.y = y; 
-
-	if (checkCollision(portion))
-	{
-		y -= (int)(moveSpeed * sin(angle));
-		portion.y = y;
-	}
-
-	SDL_Rect playerRect = { portion.x, portion.y, portion.w, portion.h };
-	SDL_Rect enemyRect = { 500, 450, 72, 50 };  // Sample enemy position, replace with actual enemy data
-
-	if (checkPlayerCollision(playerRect, enemyRect)) {
-		collided = true;
-		// Collision detected, do something (like stop movement, etc.)
-		x -= (int)(moveSpeed * cos(angle));
-		portion.x = x;
-
-		y -= (int)(moveSpeed * sin(angle));
-		portion.y = y;
-
-		//healthBar->setHp(healthBar->getHp() - 10);
-	}
+	portion.x = x;
+	portion.y = y;
 }
 
-void Player::moveBackward() 
+void Player::moveBackward()
 {
-
-	bool collided = false;
-
 	int newX = x - (int)(moveSpeed * cos(angle));
 	int newY = y - (int)(moveSpeed * sin(angle));
 
+	SDL_Rect playerRect = { newX, newY, portion.w, portion.h };
+
+	// Check tilemap collision first
+	if (checkCollision(playerRect))
+	{
+		std::cout << "Tilemap collision detected! Cannot move backward.\n";
+		return; // Prevent further checks if tilemap collision occurs
+	}
+
+	// Check enemy collision after tilemap collision is cleared
+	for (const Enemy& enemy : enemyManager->getEnemies()) {
+		if (checkPlayerCollision(playerRect, enemy.getRect())) {
+			std::cout << "Enemy collision detected! Cannot move backward.\n";
+			return; // Prevent further movement if enemy collision occurs
+		}
+	}
+
+	// No collisions, update position
 	x = newX;
-	portion.x = x; 
-
-	if (checkCollision(portion))
-	{
-		x += (int)(moveSpeed * cos(angle));
-		portion.x = x; 
-	}
-
 	y = newY;
-	portion.y = y; 
-
-	if (checkCollision(portion))
-	{
-		y += (int)(moveSpeed * sin(angle));
-		portion.y = y;
-	}
-
-	SDL_Rect playerRect = { portion.x, portion.y, portion.w, portion.h };
-	SDL_Rect enemyRect = { 500, 450, 72, 50 };  // Sample enemy position, replace with actual enemy data
-
-	if (checkPlayerCollision(playerRect, enemyRect)) {
-		collided = true;
-		// Collision detected, do something (like stop movement, etc.)
-		x += (int)(moveSpeed * cos(angle));
-		portion.x = x;
-
-		y += (int)(moveSpeed * sin(angle));
-		portion.y = y;
-	}
-
+	portion.x = x;
+	portion.y = y;
 }
 
 void Player::rotateRight() 
