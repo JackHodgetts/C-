@@ -33,6 +33,8 @@ public:
 
 	void stopGame();
 
+	void quitGame();
+
 	SDL_Renderer* getRenderer()
 	{
 		return renderer;
