@@ -5,7 +5,7 @@
 
 int GameLoop::init() 
 {
-	if (SDL_Init(SDL_INIT_EVERYTHING) != 0) // Game Loop initalize - 284ms,
+	if (SDL_Init(SDL_INIT_EVERYTHING) != 0) // Game Loop initalize - Duration 376ms, Time 2.52s
 	{
 		std::cout << "could not initalize SDL.\n";
 		std::cout << SDL_GetError() << "\n";
@@ -67,7 +67,7 @@ int GameLoop::init()
 	return 0;
 }
 
-void GameLoop::render() //Game Loop Render - 41ms
+void GameLoop::render() //Game Loop Render - Duration 10ms, Time 2.72s
 {
 	SDL_SetRenderDrawColor(renderer, 84, 84, 84, 255);
 	SDL_RenderClear(renderer);
@@ -99,7 +99,7 @@ void GameLoop::render() //Game Loop Render - 41ms
 	SDL_RenderPresent(renderer);
 }
 
-void GameLoop::handleInput(SDL_Scancode& keyScanCode) 
+void GameLoop::handleInput(SDL_Scancode& keyScanCode) // Duration 6ms, Time 7.07s
 {
 	switch (keyScanCode) {
 	case SDL_SCANCODE_UP:
@@ -160,7 +160,7 @@ bool GameLoop::keepAlive() //Game Loop keep alive - 5ms
 	return true;
 }
 
-void GameLoop::update() 
+void GameLoop::update() //Duration 2ms, Time 2.01s
 {
 	Uint32 currentTime = SDL_GetTicks();
 	if (currentTime - lastUpdateTime >= 1000) 
@@ -187,7 +187,7 @@ void GameLoop::loadNextLevel()
 {
 	currentLevel++; // Increase the level count
 
-	textRenderer->RenderText(renderer, "Level " + std::to_string(currentLevel) + " Complete!", 700, 150);
+	textRenderer->RenderText(renderer, "Level " + std::to_string(currentLevel) + " Complete!", 700, 170);
 	SDL_RenderPresent(renderer);
 	SDL_Delay(2000);
 

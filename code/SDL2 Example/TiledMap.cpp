@@ -83,14 +83,21 @@ bool TiledMap::loadTileMapFromFile(std::string levelFile) {
 }
 
 
-bool checkCollision(SDL_Rect portion) {
-	for (int i = 0; i < mapHeight; i++) {
-		for (int j = 0; j < mapWidth; j++) {
-			int t = map[i][j];
-			if (t == 1 || t == 2) { // Collidable tiles
-				SDL_Rect wallRect = { j * tileWidth, i * tileHeight, tileWidth, tileHeight };
-				if (SDL_HasIntersection(&portion, &wallRect)) {
-					return true;
+bool checkCollision(SDL_Rect portion) { // Optimized
+	int startX = portion.x / tileWidth;
+	int startY = portion.y / tileHeight;
+	int endX = (portion.x + portion.w) / tileWidth;
+	int endY = (portion.y + portion.h) / tileHeight;
+
+	for (int i = startY; i <= endY; i++) {
+		for (int j = startX; j <= endX; j++) {
+			if (i >= 0 && i < mapHeight && j >= 0 && j < mapWidth) {
+				int t = map[i][j];
+				if (t == 1 || t == 2) { // Collidable tiles
+					SDL_Rect wallRect = { j * tileWidth, i * tileHeight, tileWidth, tileHeight };
+					if (SDL_HasIntersection(&portion, &wallRect)) {
+						return true;
+					}
 				}
 			}
 		}
@@ -98,15 +105,22 @@ bool checkCollision(SDL_Rect portion) {
 	return false;
 }
 
-bool checkBulletCollision(SDL_Rect dest) {
-	for (int i = 0; i < mapHeight; i++) {
-		for (int j = 0; j < mapWidth; j++) {
-			int t = map[i][j];
-			if (t == 1 || t == 2) { // Collidable tiles
-				SDL_Rect wallRect = { j * tileWidth, i * tileHeight, tileWidth, tileHeight };
-				if (SDL_HasIntersection(&dest, &wallRect)) {
-					std::cout << "Bullet collided with wall at: (" << wallRect.x << ", " << wallRect.y << ")\n";
-					return true;
+bool checkBulletCollision(SDL_Rect dest) { // Optimized
+	int startX = dest.x / tileWidth;
+	int startY = dest.y / tileHeight;
+	int endX = (dest.x + dest.w) / tileWidth;
+	int endY = (dest.y + dest.h) / tileHeight;
+
+	for (int i = startY; i <= endY; i++) {
+		for (int j = startX; j <= endX; j++) {
+			if (i >= 0 && i < mapHeight && j >= 0 && j < mapWidth) {
+				int t = map[i][j];
+				if (t == 1 || t == 2) { // Collidable tiles
+					SDL_Rect wallRect = { j * tileWidth, i * tileHeight, tileWidth, tileHeight };
+					if (SDL_HasIntersection(&dest, &wallRect)) {
+						std::cout << "Bullet collided with wall at: (" << wallRect.x << ", " << wallRect.y << ")\n";
+						return true;
+					}
 				}
 			}
 		}
