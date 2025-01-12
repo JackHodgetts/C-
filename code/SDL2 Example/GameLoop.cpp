@@ -59,8 +59,9 @@ int GameLoop::init()
 	bm = new BulletManager(this->renderer, this->player, this->enemyManager);
 	bm->init();
 
+	soundPlayer = new SoundPlayer();
 
-	remainingTime = 240;
+	remainingTime = 180;
 	lastUpdateTime = SDL_GetTicks();
 
 	return 0;
@@ -123,6 +124,7 @@ void GameLoop::handleInput(SDL_Scancode& keyScanCode)
 
 		std::cout << "Spacebar was pressed\n";
 		bm->processInput();
+		soundPlayer->PlaySounds(Sounds::FIRED);
 		break;
 
 	case SDL_SCANCODE_P:
@@ -185,7 +187,7 @@ void GameLoop::loadNextLevel()
 {
 	currentLevel++; // Increase the level count
 
-	textRenderer->RenderText(renderer, "Level " + std::to_string(currentLevel) + " Complete!", 700, 250);
+	textRenderer->RenderText(renderer, "Level " + std::to_string(currentLevel) + " Complete!", 700, 150);
 	SDL_RenderPresent(renderer);
 	SDL_Delay(2000);
 
@@ -211,6 +213,24 @@ void GameLoop::loadNextLevel()
 		enemyManager->spawnEnemy(500, 400);
 		enemyManager->spawnEnemy(300, 200);
 	}
+
+	if (currentLevel > 3) {
+		textRenderer->RenderText(renderer, "You Win!", 650, 250);
+		SDL_RenderPresent(renderer);
+		SDL_Delay(2000);
+		quitGame();
+	}
+}
+
+void GameLoop::quitGame() 
+{
+	SDL_RenderPresent(renderer);
+	SDL_Delay(2000);
+
+	clean();
+
+	SDL_Quit();
+	exit(0);
 }
 
 void GameLoop::stopGame()
@@ -241,6 +261,12 @@ void GameLoop::clean()
 
 	bm->clean();
 	delete player;
+
+	if (soundPlayer != nullptr) {
+		delete soundPlayer;
+
+		soundPlayer = nullptr;
+	}
 
 	SDL_DestroyWindow(window);
 	SDL_Quit();

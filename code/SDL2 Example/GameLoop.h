@@ -9,6 +9,7 @@
 #include "HealthBar.h"
 #include "Enemy.h"
 #include "EnemyManager.h"
+#include "SoundPlayer.h"
 
 const int screenWeight = 1200;
 const int screenHeight = 800;
@@ -41,6 +42,9 @@ private:
 
 	int currentLevel = 1;
 
+	bool quit = false;
+	bool gameWon = false;
+
 	int remainingTime;
 	Uint32 lastUpdateTime;
 
@@ -57,5 +61,7 @@ private:
 	Player* player;
 	Enemy* enemy;
 	EnemyManager* enemyManager;
+
+	SoundPlayer* soundPlayer;
 };
 
