@@ -35,7 +35,7 @@ public:
 
 private:
 
-	bool loadTileMapFromFile();
+	bool loadTileMapFromFile(std::string levelFile);
 	const int sourceTileSizePx = 70;
 
 	std::string filename;

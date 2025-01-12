@@ -28,12 +28,18 @@ public:
 
 	void clean();
 
+	void loadNextLevel();
+
+	void stopGame();
+
 	SDL_Renderer* getRenderer()
 	{
 		return renderer;
 	}
 
 private:
+
+	int currentLevel = 1;
 
 	int remainingTime;
 	Uint32 lastUpdateTime;

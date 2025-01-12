@@ -37,6 +37,11 @@ public:
 	float getX() const { return x; }
 	float getY() const { return y; }
 
+	void setPosition(int newX, int newY) {
+		x = newX;
+		y = newY;
+	}
+
 private:
 
 	int x = 0;
@@ -52,6 +57,5 @@ private:
 	SDL_Renderer* renderer;
 	SDL_Texture* texture;
 	EnemyManager* enemyManager;
-	//HealthBar* healthBar;
 };
 

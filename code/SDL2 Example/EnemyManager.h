@@ -17,6 +17,8 @@ public:
     void render();
     void clean();
 
+    bool isAllEnemiesDestroyed() const;
+
     std::vector<Enemy>& getEnemies() { return enemies; }
 
 private:

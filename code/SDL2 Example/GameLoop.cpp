@@ -48,7 +48,10 @@ int GameLoop::init()
 
 	textRenderer = new TextRenderer("assets/OpenSans-Regular.ttf", 28);
 
-	tiledMap = std::unique_ptr<TiledMap>(new TiledMap(renderer, "assets/TileMap.png"));
+	tiledMap = std::unique_ptr<TiledMap>(new TiledMap(renderer, "assets/TileMap.png"));	
+	currentLevel = 1;
+	std::string firstLevel = "./assets/level1.txt";
+	tiledMap = std::make_unique<TiledMap>(renderer, firstLevel);
 	tiledMap->init();
 
 	healthBar = new HealthBar(renderer, 100, 200); // Example: max HP 100, width 200 pixels
@@ -57,7 +60,7 @@ int GameLoop::init()
 	bm->init();
 
 
-	remainingTime = 60;
+	remainingTime = 240;
 	lastUpdateTime = SDL_GetTicks();
 
 	return 0;
@@ -164,9 +167,63 @@ void GameLoop::update()
 		lastUpdateTime = currentTime; 
 	}
 
-	if (remainingTime < 0) remainingTime = 0; 
+	if (remainingTime < 0) 
+	{
+		remainingTime = 0;
+		stopGame();
+	}
 
 	bm->update();
+	enemyManager->update();
+
+	if (enemyManager->isAllEnemiesDestroyed()) {
+		loadNextLevel();
+	}
+}
+
+void GameLoop::loadNextLevel()
+{
+	currentLevel++; // Increase the level count
+
+	textRenderer->RenderText(renderer, "Level " + std::to_string(currentLevel) + " Complete!", 700, 250);
+	SDL_RenderPresent(renderer);
+	SDL_Delay(2000);
+
+	// Clear any existing enemies
+	enemyManager->clean();
+
+	// Load a new tilemap based on level number
+	std::string nextMap = "./assets/level" + std::to_string(currentLevel) + ".txt";
+	tiledMap = std::make_unique<TiledMap>(renderer, nextMap);
+	tiledMap->init();
+
+	player->setPosition(100, 100);
+
+	// Spawn new enemies for Level 2
+	if (currentLevel == 2) {
+		enemyManager->spawnEnemy(70, 300);
+		enemyManager->spawnEnemy(500, 400);
+		enemyManager->spawnEnemy(300, 220);
+	}
+
+	if (currentLevel == 3) {
+		enemyManager->spawnEnemy(100, 300);
+		enemyManager->spawnEnemy(500, 400);
+		enemyManager->spawnEnemy(300, 200);
+	}
+}
+
+void GameLoop::stopGame()
+{
+
+	textRenderer->RenderText(renderer, "Game Over!", 700, 250);
+	SDL_RenderPresent(renderer);
+	SDL_Delay(2000);  
+
+	clean();
+
+	SDL_Quit();
+	exit(0); 
 }
 
 void GameLoop::clean()

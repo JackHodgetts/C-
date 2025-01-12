@@ -8,31 +8,38 @@ TiledMap::TiledMap(SDL_Renderer* sdlRenderer, std::string tileMapfilename): rend
 	filename = tileMapfilename;
 }
 
-int TiledMap::init() //Tiledmap init - 7ms
-{
-	SDL_Surface* image = IMG_Load(filename.c_str());
+int TiledMap::init() {
+	SDL_Surface* image = IMG_Load("./assets/TileMap.png");
 	if (!image) {
-		std::cerr << "Failed to load tileset: " << IMG_GetError() << std::endl;
+		std::cerr << "Failed to load tileset image: " << filename << " - " << IMG_GetError() << std::endl;
 		return -1;
 	}
+
 	texture = SDL_CreateTextureFromSurface(renderer, image);
 	SDL_FreeSurface(image);
 
-	// Load the tilemap data from the file
-	if (!loadTileMapFromFile()) {
+	if (!texture) {
+		std::cerr << "Failed to create texture from surface: " << SDL_GetError() << std::endl;
+		return -1;
+	}
+
+	std::cout << "Tileset texture loaded successfully: " << filename << std::endl;
+
+	if (!loadTileMapFromFile(filename)) {
 		return -1;
 	}
 
 	return 0;
-
 }
 
-void TiledMap::render()
-{
+void TiledMap::render() {
+	if (!texture) {
+		std::cerr << "Error: texture is NULL in render()" << std::endl;
+		return;
+	}
 
 	for (int i = 0; i < mapHeight; i++) {
 		for (int j = 0; j < mapWidth; j++) {
-
 			SDL_Rect sourceRect;
 			sourceRect.x = (map[i][j] % 6) * sourceTileSizePx;
 			sourceRect.y = (map[i][j] / 6) * sourceTileSizePx;
@@ -45,19 +52,22 @@ void TiledMap::render()
 			renderRect.h = tileHeight;
 			renderRect.w = tileWidth;
 
-			SDL_RenderCopy(renderer, texture, &sourceRect, &renderRect);
-
+			if (SDL_RenderCopy(renderer, texture, &sourceRect, &renderRect) != 0) {
+				std::cerr << "SDL_RenderCopy failed: " << SDL_GetError() << std::endl;
+			}
 		}
 	}
 }
 
 
-bool TiledMap::loadTileMapFromFile() {
-	std::ifstream file("./assets/level1.txt");
+bool TiledMap::loadTileMapFromFile(std::string levelFile) {
+	std::ifstream file(levelFile);
 	if (!file.is_open()) {
-		std::cerr << "Failed to open tilemap file: level1.txt" << std::endl;
+		std::cerr << "Failed to open tilemap file: " << levelFile << std::endl;
 		return false;
 	}
+
+	std::cout << "Successfully opened tilemap file: " << levelFile << std::endl;
 
 	for (int i = 0; i < mapHeight; ++i) {
 		for (int j = 0; j < mapWidth; ++j) {

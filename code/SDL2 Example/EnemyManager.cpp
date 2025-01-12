@@ -47,6 +47,10 @@ void EnemyManager::render() {
     }
 }
 
+bool EnemyManager::isAllEnemiesDestroyed() const {
+    return enemies.empty(); // If vector is empty, all enemies are destroyed
+}
+
 void EnemyManager::clean() {
     for (auto& enemy : enemies) {
         enemy.clean();
