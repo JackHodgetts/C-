@@ -209,13 +209,25 @@ void GameLoop::loadNextLevel()
 	}
 
 	if (currentLevel == 3) {
-		enemyManager->spawnEnemy(100, 300);
+		enemyManager->spawnEnemy(80, 300);
 		enemyManager->spawnEnemy(500, 400);
 		enemyManager->spawnEnemy(300, 200);
 	}
 
-	if (currentLevel > 3) {
-		textRenderer->RenderText(renderer, "You Win!", 650, 250);
+	if (currentLevel == 4) {
+		enemyManager->spawnEnemy(125, 196);
+		enemyManager->spawnEnemy(130, 430);
+		enemyManager->spawnEnemy(430, 500);
+	}
+
+	if (currentLevel == 5) {
+		enemyManager->spawnEnemy(125, 196);
+		enemyManager->spawnEnemy(430, 230);
+		enemyManager->spawnEnemy(430, 500);
+	}
+
+	if (currentLevel > 5) {
+		textRenderer->RenderText(renderer, "You Win!", 750, 250);
 		SDL_RenderPresent(renderer);
 		SDL_Delay(2000);
 		quitGame();
