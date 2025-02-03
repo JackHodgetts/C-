@@ -41,12 +41,16 @@ An image of the game screen and what the level looks like.
 * TileMap
 * TileMap Collision
 * Text Renderer
+* Sound when firing
+* Enemies
+* Healthbar
+* Timer
+* Score
 * UI
 * Ammo
 
 ## TODO
 
-* Health
 * A* pathfinding for tanks;
 * Powerups (Speed boost or Recover Health)
 * TBA
