@@ -1,60 +1,96 @@
-<!-- ABOUT THE PROJECT -->
-#  Tank Blitz
+# Tank Blitz
 
-<!-- A screenshot of your game would be nice here... -->
+A 2D tile-based tank shooter developed in C++ using SDL2, featuring player and enemy tanks, collision detection, UI systems, and real-time gameplay mechanics.
 
-This is a short and succint description of this project. 
-Player plats as a blue tank and moves around the level shooting destroying the enemy tanks.
+## Overview
 
-Features:
+Tank Blitz was a university project designed to introduce core game programming concepts using C++ and SDL2.
 
-* Moving linear 
+The project involved developing a complete 2D game from scratch, including rendering, input handling, collision detection, enemy behaviour, UI systems, audio, and gameplay mechanics. Players control a tank, navigate a tile-based environment, and eliminate enemy tanks while managing health and ammunition.
 
-## Dependencies
-* SDL library
-* SDL Images
+A key focus of the project was understanding how game systems interact within a larger codebase and gaining experience with C++ programming principles such as pointers, object management, and system architecture.
+
+## Screenshots
+
+### Gameplay/Tile-Based Environment
+
+<img width="1191" height="824" alt="image" src="https://github.com/user-attachments/assets/72a7563f-ce8b-4f4b-8bc0-89064143e7fe" />
+
+## Technologies Used
+
+* C++
+* SDL2
+* SDL Image
 * SDL TTF
+* Visual Studio
 
-## Target platforms
-Support Windows x86/x64, GNU/Linux, OSX.
+## Key Features
 
-Instructions to build on Windows platforms:
-1) Load .sln solution with Visual Studio;
-2) Select Release configuration, and x64 Architecture;
-3) Compile and run the project.
+* Tile-based level system.
+* Player tank movement and rotation.
+* Projectile firing mechanics.
+* Enemy tank behaviour.
+* Collision detection.
+* Health and ammunition systems.
+* Score tracking.
+* Timer system.
+* User interface elements.
+* Audio feedback.
+* Text rendering using SDL TTF.
 
-## Controls
-* Up Arrow - Move Forward
-* Down Arrow - Move Backwards
-* Right Arrow - Rotate Right
-* Left Arrow - Rotate Left
-* Spacebar - Shoot
+## My Contribution
 
-## Images
-An image of the game screen and what the level looks like.
-![GameImage](https://github.com/user-attachments/assets/8e1524b5-bdd0-4891-bb7a-f5b0f1cb0320)
+This project was developed individually as part of a university module.
 
-## Features
+My responsibilities included:
 
-* Movement
-* Shooting
-* TileMap
-* TileMap Collision
-* Text Renderer
-* Sound when firing
-* Enemies
-* Healthbar
-* Timer
-* Score
-* UI
-* Ammo
+* Designing and implementing gameplay systems.
+* Developing player movement and shooting mechanics.
+* Creating the tile-based level system.
+* Implementing collision detection.
+* Developing enemy tank behaviour.
+* Creating UI systems including health, score, timer, and ammunition displays.
+* Integrating audio feedback and sound effects.
+* Managing rendering systems using SDL2.
+* Using pointers and object references to enable communication between game systems.
 
-## TODO
+## Challenges and Solutions
 
-* A* pathfinding for tanks;
-* Powerups (Speed boost or Recover Health)
-* TBA
+### Learning C++ Game Development
 
-## Contact
+One of the biggest challenges was transitioning from higher-level game engines to lower-level C++ development using SDL2.
 
-Your Name - Jack.Hodgetts.mail.bcu.ac.uk
+This required understanding how to manually manage game systems such as rendering, input handling, collision detection, and object interactions that would normally be provided by a game engine.
+
+### System Communication
+
+As the project grew, multiple gameplay systems needed to interact with one another, including player objects, enemies, projectiles, UI elements, and game management systems.
+
+This was addressed through the use of pointers and object references, allowing systems to communicate efficiently while maintaining a clear project structure.
+
+### Rendering Game Elements
+
+All game objects, UI elements, and text needed to be rendered manually through SDL2.
+
+This provided valuable experience in understanding the rendering pipeline and how game objects are displayed and updated on screen each frame.
+
+## What I Learned
+
+* Core C++ programming concepts.
+* SDL2 game development workflows.
+* Rendering systems and frame updates.
+* Pointer usage and object relationships.
+* Collision detection techniques.
+* UI and text rendering systems.
+* Audio integration.
+* Game architecture and system design.
+
+## Repository Information
+
+Project Type: University Project
+
+Status: Complete
+
+Year: 2024
+
+Author: Jack Hodgetts
